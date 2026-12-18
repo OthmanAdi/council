@@ -77,8 +77,17 @@ The [runner walkthrough](references/runner.md) uses these same observations for 
 
 ## Run it your way
 
+The current host handles a normal review. Invite a second host only when you want another perspective.
+
+> `/council` my pitch with Claude Code and Codex. Ask each reviewer what would change their mind, then let them debate it.
+
+- **[Invite the other host](references/providers.md).** Use both signed-in CLIs with `--mix`. If the second one is unavailable, the review stays on the current host.
+- **[Ask a follow-up or hold a debate](references/discussion.md).** One reviewer can answer privately. A debate starts after the independent reports are saved. The original findings remain intact.
+- **[Supply evidence](references/context.md).** Attach files and screenshots, select a few recent chat turns or preview relevant files from Git.
+- **[Keep working](references/background.md).** Start a background review, check its progress, retrieve the result or request cancellation.
+- **[Review at the end of a turn](references/auto-review.md).** Opt in for a specific checkout. A reviewer can flag a change before the agent finishes.
 - **[Choose the reviewers](references/seats.md).** Give them different jobs and the same brief. Keep a dissenting finding if you can reproduce it.
-- **[Use multiple providers](references/providers.md).** Run a text-only panel with Ollama, OpenAI, Gemini or Anthropic. Preview the prompts before you allow external calls.
+- **[Use other providers](references/providers.md).** Run a panel with Ollama, OpenAI, Gemini or Anthropic. Preview the inputs and recipients before allowing external calls.
 - **[Check the record](references/briefs.md#checking-the-reports).** Use the strict tally to catch a missing reviewer or unresolved finding.
 - **[Check staged changes](references/review-gate.md).** An optional local Git check invalidates a sign-off if the staged work, reports or saved evidence change.
 

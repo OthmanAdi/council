@@ -26,7 +26,7 @@ def schema(ids):
                "minItems": len(ids) if ids else 0, "maxItems": len(ids) if ids else 8})
 
 
-def prompt(job, evidence, original="", ids=None):
+def prompt(job, evidence, original="", ids=None, kind="code"):
     if original:
         if not ids:
             raise ValueError("A recheck needs the original IDs.")
@@ -57,6 +57,16 @@ Use this JSON shape, substituting the real values:
 
 EVIDENCE:
 """ + evidence
+    if kind == "idea" and not original:
+        task = ("Review the idea against the supplied evidence. Give a clear verdict on its "
+                "originality and truth where the sources allow one. Keep unsupported points open. "
+                "Never invent a source or claim novelty from missing evidence. Give up to eight "
+                "specific objections, each with a source or counterexample and the smallest test or "
+                "revision that would resolve it. Use severity blocker, should-fix or nit. "
+                "Use an empty findings array if none are warranted. JSON format:\n"
+                '{"observed":"verdict and basis","assumption":"what could change it",'
+                '"findings":[{"severity":"blocker","evidence":"...","action":"..."}]}\n\n'
+                "QUESTION AND EVIDENCE:\n" + evidence)
     return review.brief(job, "Return one JSON object only. No Markdown fences. In observed, "
                         "state what you saw. In assumption, name what you could not verify "
                         "or what could change the decision.\n" + task)

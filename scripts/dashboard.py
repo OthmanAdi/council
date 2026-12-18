@@ -33,6 +33,12 @@ small,.muted,details{color:var(--muted)}
 .bar i{height:.38rem;background:var(--tone);flex:1}
 .seat{padding:1.15rem 0;border-bottom:1px solid var(--line)}
 .seat .muted{margin:.16rem 0 .45rem}
+.history{margin-top:2rem;padding-top:1.2rem;border-top:1px solid var(--ink)}
+.history h2{margin-bottom:.6rem}
+.history .line{padding:.75rem 0;border-bottom:1px solid var(--line);font-size:.92rem}
+.history small{color:var(--muted)}
+.history p{margin:0 0 .25rem}
+.inputs{margin-top:.7rem;max-width:48rem}
 .pending,.skipped,.unknown{--tone:#adb9b4}
 .running{--tone:#3873a7}
 .retrying{--tone:#ba7317}
@@ -118,18 +124,50 @@ def _review(tally, active, missing, snapshot=None):
     return "".join(parts)
 
 
+def _materials(state):
+    note = state.get("fallback")
+    summary = f'<p class="error">{escape(note)}</p>' if note else ""
+    inputs = state.get("context", [])
+    if inputs:
+        rows = "".join(f'<li>{escape(item["kind"])} · {escape(item["name"])} '
+                       f'({int(item["bytes"]):,} bytes)</li>' for item in inputs)
+        summary += f'<details class="inputs"><summary>Review inputs ({len(inputs)})</summary><ul>{rows}</ul></details>'
+    return summary
+
+
+def _exchanges(state):
+    labels = {"probe": "Automatic questions", "followup": "Follow-up", "debate": "Debate and synthesis"}
+    rows = []
+    for record in state.get("discussions", []):
+        key, status = record["id"], record["status"]
+        if not re.fullmatch("[0-9a-f]{16}", key):
+            continue
+        label = labels.get(record["mode"], "Discussion")
+        who = ", ".join(escape(n) for n in record["answers"] if n != "_chair")
+        if status in ("complete", "failed"):
+            label = f'<a href="discussions/{key}/result.txt">{label}</a>'
+        rows.append(f'<div class="line"><div><p>{label}</p><small>{who}</small></div>'
+                    f'<span class="status {_status(record)}">{escape(status.title())}</span></div>')
+    if not rows:
+        return ""
+    return ('<section class="history"><h2>Discussion</h2>'
+            '<p class="muted">These exchanges leave the original findings and evidence unchanged.</p>'
+            + "".join(rows) + '</section>')
+
+
 def render(state: dict, tally: dict | None = None) -> str:
     """Render the runner state and optional tally.build() result as an offline HTML page."""
     seats, active, rnd = state["seats"], state["active"], int(state["round"])
     if rnd not in (1, 2):
         raise ValueError("Expected round 1 or 2")
+    talking = any(d["status"] == "running" for d in state.get("discussions", []))
     statuses = [_status(seat) for seat in seats]
     done, skipped = statuses.count("complete"), statuses.count("skipped")
     expected = len(seats) - skipped
     missing = done < expected or not seats
     warn = (not active and missing) or (tally is not None and not tally["ready"])
-    refresh = '<meta http-equiv="refresh" content="5">' if active else ""
-    label = "Live · refreshes every 5 s" if active else "Reports missing" if missing else "Round ended"
+    refresh = '<meta http-equiv="refresh" content="5">' if active or talking else ""
+    label = "Live · refreshes every 5 s" if active or talking else "Reports missing" if missing else "Round ended"
     title = "Independent review" if rnd == 1 else "Finding recheck"
     progress = f"{done} of {expected} reports" + (f" · {skipped} skipped" if skipped else "")
     if skipped and not expected:
@@ -146,8 +184,8 @@ def render(state: dict, tally: dict | None = None) -> str:
 <header><strong><span class="mark" aria-hidden="true"></span>Council</strong>
 <span class="label">{label}</span></header>
 <div class="hero"><span class="label">Round {rnd:02}</span><h1>{title}</h1>
-<p class="muted">Started {escape(started)}</p></div>
+<p class="muted">Started {escape(started)}</p>{_materials(state)}</div>
 <div class="layout"><section><div class="line"><h2>Reviewers</h2><small>{progress}</small></div>
-<div class="bar" aria-hidden="true">{bar}</div>{roster}</section>
+<div class="bar" aria-hidden="true">{bar}</div>{roster}{_exchanges(state)}</section>
 <aside class="{'warn' if warn else ''}">{_review(tally, active, missing, rnd if state.get("snapshot") else None)}</aside>
 </div></main></body></html>"""

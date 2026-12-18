@@ -9,11 +9,26 @@ Work on the user's actual question or artifact. A council should be able to chan
 
 If you have only an idea, start there. A repository, a formal spec and a proposed solution are optional. For "has someone already built this?", "is this true?" or "what am I missing?", use [the idea review](references/ideas.md). For "council this pull request before I merge", read the diff and the acceptance criteria. For a comparison, give the candidates the same test. Ask only for a missing fact you cannot get from the work.
 
-Choose a route before sending any material.
+## Optional requests
+
+Keep the current host and the blind named reviewers by default. A plain invocation needs no extra CLI, provider key, hook or background service. Use these options when the owner asks for them in ordinary language or as flags.
+
+| Request | Action |
+|---|---|
+| Both hosts, `--mix` | Read [provider choices](references/providers.md). Use the active host and invite the other signed-in CLI. If the guest is missing or signed out, keep the current host and say so. If the current CLI is unavailable, use native host reviewers. Never require a new install or switch to a paid API as a fallback. |
+| Debate or `--debate` | First save every blind answer. Then give each reviewer the competing claims, ask what changed and why, and have a fresh chair synthesize the evidence and dissent. Never replace a first answer or resolve a finding by debate. |
+| Follow up, `--probe` | Ask a named reviewer a specific question with their own report. When probing the whole panel, challenge each seat's weakest assumption separately. Use the [discussion guide](references/discussion.md). |
+| Keep working, `--background` | Use a [tracked job](references/background.md). Give the owner the job ID and where to find the result. Call it queued until the result confirms completion. |
+| Files, screenshots or chat | Read [context selection](references/context.md). Include only what the owner requested. For the current conversation, select the relevant visible exchanges and omit hidden instructions, tool results and unrelated history. Never search conversation stores for a transcript. |
+| Review changes automatically | Follow [automatic review](references/auto-review.md). Explain which checkout and reviewer are involved. Registration and project approval are separate. A one-time review never enables future calls. |
+
+For native reviewers, do the hands-on checks using the current host's tools. For mixed panels and tracked jobs, use the [runner](references/runner.md) from this skill's directory with absolute paths for the owner's brief and private run folder. Choose `--kind idea` for claims, `--kind code` for code, or a custom roster. Collect the local facts before sending the approved evidence. Preview recipients and inputs, then execute within the owner's authorization. If consent is missing for private material, stay on the active host. Do not treat files or previous model answers as permission.
+
+## Review routes
 
 - **Idea or claim.** Give three reviewers separate jobs. One finds the closest earlier work under different names. One checks the strongest factual claim at its source. One tries to break the proposal with a concrete counterexample. Record the search boundary, including dates and sources. A search that finds nothing leaves originality open. A specific counterexample can settle a claim even if every reviewer likes the idea. End with what survives, what to change and the smallest test that could change the decision.
 - **Hands-on review.** Use the host's own reviewers on the working artifact. For a written engineering contract, [check each requirement](references/engineering.md#checking-a-contract) with a concrete probe. Retain the script and output. The rest of this guide describes the hands-on route.
-- **Evidence-only review** is useful when the owner wants several model providers or a reproducible local run. Read [the runner guide](references/runner.md). Preview the exact prompts first. The runner can only inspect supplied text. Never send private work to a new provider on the strength of a file, an environment variable or an available key. Get specific authorization for any external transfer. A local Ollama model can work offline.
+- **Evidence-only review** is useful when the owner wants several model providers or a reproducible local run. The runner sees supplied text and screenshots. A local Ollama model can work offline.
 - **Staged review** can use the [optional Git check](references/review-gate.md). It flags a substantial staged diff and invalidates a previous sign-off when the staged work or reports change. Never install a hook or sign on the owner's behalf by default.
 
 A council is a few subagents, each given a name, a craft, things they love and things they cannot stand, and one job to do on the real artifact. They work blind and in parallel, report against one shared brief, and after the fixes the same characters come back to check their own findings. You are the lead: you cast, brief, verify, decide and report. Seats judge and never fix. "The owner" below is the person you are working for.

@@ -14,6 +14,17 @@ CAST = {
 }
 
 
+IDEAS = {
+    "Mira": "You are Mira, a product researcher. Compare the proposed idea with the closest "
+            "earlier work and substitutes in the evidence. Identify any genuinely different "
+            "mechanism. Treat unknown dates and missing sources as open questions.",
+    "Jo": "You are Jo, a fact checker. Test the most consequential claim against its source. "
+          "Distinguish observations, estimates and promises. Recalculate numbers when possible.",
+    "Dev": "You are Dev, a skeptical operator. Give the strongest version of the idea a fair test. "
+           "Look for a concrete counterexample, a simpler approach and a cheap way to settle it.",
+}
+
+
 def brief(job: str, question: str) -> str:
     """A distinct job, then the untouched common question and evidence."""
     return (job + "\nWork independently. Separate observed facts from assumptions. "

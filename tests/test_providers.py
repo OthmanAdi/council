@@ -1,3 +1,4 @@
+import base64
 import json
 import os
 import ssl
@@ -103,6 +104,51 @@ class ProviderTests(unittest.TestCase):
                 providers.ask(name, model, prompt, 10)
         self.local.assert_not_called()
         self.remote.assert_not_called()
+
+    def test_images_are_forwarded_in_each_wire_format(self):
+        image = b"\x89PNG\r\n\x1a\n" + b"x" * providers.MAX_REQUEST
+        data = base64.b64encode(image).decode()
+        url = "data:image/png;base64," + data
+        args = dict(images=(("image/png", image),))
+        cases = {
+            "openai": {"status": "completed", "output": [{"type": "message",
+                       "content": [{"type": "output_text", "text": "OK"}]}]},
+            "gemini": {"candidates": [{"finishReason": "STOP", "content": {"parts": [{"text": "OK"}]}}]},
+            "anthropic": {"stop_reason": "end_turn", "content": [{"type": "text", "text": "OK"}]},
+            "ollama": {"choices": [{"finish_reason": "stop", "message": {"content": "OK"}}]},
+        }
+        for name, result in cases.items():
+            with self.subTest(name=name):
+                client = self.local.return_value if name == "ollama" else self.remote.return_value
+                replies = [response(result)]
+                if name == "ollama":
+                    replies.insert(0, response({**LOCAL, "capabilities": ["vision"]}))
+                client.getresponse.side_effect = replies
+                self.assertEqual(providers.ask(name, "vision", PROMPT, 8, **args), "OK")
+                body = json.loads(client.request.call_args.args[2])
+                if name == "ollama":
+                    self.assertEqual(body["messages"][0]["content"][1]["image_url"]["url"], url)
+                elif name == "openai":
+                    self.assertEqual(body["input"][0]["content"][1], {"type": "input_image", "image_url": url})
+                elif name == "gemini":
+                    self.assertEqual(body["contents"][0]["parts"][1]["inlineData"]["data"], data)
+                else:
+                    self.assertEqual(body["messages"][0]["content"][0]["source"]["data"], data)
+
+    def test_image_validation_and_missing_local_vision(self):
+        image = ("image/png", b"\x89PNG\r\n\x1a\n...")
+        for invalid in [("image/png", b"no signature"), ("image/unknown", image[1]),
+                        ("image/jpeg", "a file path"), ("image/png", image[1]+b"x"*(5*1024*1024))]:
+            with self.assertRaises(providers.ProviderError):
+                providers.ask("anthropic", "vision", PROMPT, 10, images=(invalid,))
+        with self.assertRaises(providers.ProviderError):
+            providers.ask("openai", "vision", PROMPT, 10, images=(image,)*5)
+        self.remote.assert_not_called()
+        self.local.return_value.getresponse.return_value = response(LOCAL)
+        with self.assertRaisesRegex(providers.ProviderError, "vision"):
+            providers.ask("ollama", "local", PROMPT, 10, images=(image,))
+        self.assertEqual(self.local.return_value.request.call_count, 1)
+        self.assertNotIn(PROMPT, str(self.local.return_value.request.call_args))
 
     def test_unconfirmed_or_remote_model_never_receives_brief(self):
         for metadata in ({}, {**LOCAL, "remote_host": "https://example.org"}, {**LOCAL, "remote_model": "x"}):

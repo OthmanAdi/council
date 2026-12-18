@@ -1,6 +1,14 @@
 # Review a supplied brief
 
-Use the host's hands-on reviewers when they can inspect or run the artifact. Use this runner for a local second opinion, a cross-provider challenge or a review that needs to resume after a failed call. Reviewers see text only. If the question turns on behavior, include actual test results, logs or measurements.
+Use the host's hands-on reviewers when they can inspect or run the artifact. Use this runner for a local second opinion, a cross-provider challenge or a review that needs to resume after a failed call. Reviewers see supplied text and images. If the question turns on behavior, include actual test results, logs or measurements.
+
+## Start with a question
+
+```sh
+python scripts/council.py run .council/pitch --host claude --kind idea --mix --question "Is this claim supported?" --file notes.md --probe --debate --background
+```
+
+This previews the review. Add `--execute` to start it. Use `--host codex` to start from Codex. Choose a brief file for sensitive material because command arguments can appear in process listings and shell history. See [subscription seats](providers.md), [files and chat](context.md), [follow-ups and debate](discussion.md) and [background results](background.md).
 
 ## Try it locally
 
@@ -26,7 +34,7 @@ On real work, substitute the owner's acceptance criteria and supporting material
 
 ## Choose other reviewers
 
-The built-in code review jobs cover boundary cases, data flow and skeptical user review. For a different question or several model providers, use `--roster roster.json` in place of `--model`. Supply one to ten objects. Give each a unique name using letters, digits and underscores, starting with a letter. Here is a sample roster. Substitute real model IDs.
+The built-in code review jobs cover boundary cases, data flow and skeptical user review. For originality, factual support and objections use `--kind idea`. For a custom panel use `--roster roster.json` in place of `--model` or `--host`. Supply one to ten objects. Give each a unique name using letters, digits and underscores, starting with a letter. Here is a sample roster. Substitute real model IDs.
 
 ```json
 [
