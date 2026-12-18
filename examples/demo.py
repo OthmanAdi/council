@@ -11,7 +11,7 @@ import tally
 
 
 def capture():
-    historical = runpy.run_path(str(HERE / "projects" / "legacy.py"))["summarize"]
+    historical = runpy.run_path(str(HERE / "legacy.py"))["summarize"]
     ids = {"TM-01": "blocker", "TM-02": "should-fix", "TM-03": "nit"}
     returned = {"TM-01": "fixed", "TM-02": "better"}
     old_rows, _ = historical({"Tester": {1: {"findings": ids}, 2: {"findings": returned}}})

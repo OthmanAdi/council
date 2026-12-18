@@ -72,7 +72,7 @@ Read `references/seats.md`, then the domain file that fits. Choose among `refere
 
 Gather the evidence once, yourself: screenshots, recordings, diffs, the draft, numbers, the files to read first. Seats that each rediscover how to run the app cost several times more (section 8). Then write one brief every seat reads: what the owner asked for in their own words, what the thing is, how to look at it, the hard rules, what counts as a finding, and the answer format with the score axes. Take the axes from the owner's words where you can ("I want it to feel real, physical, light" becomes three axes) and add one behaviour axis such as "would I keep using it". Templates are in `references/briefs.md`.
 
-Separate what you observed from what you are assuming. For each premise that could change the verdict, record where you checked it or how to disprove it. Never give a reviewer the expected answer or a benchmark's hidden tests. Give each reviewer a distinct finding prefix. Save the brief and every prompt exactly as sent, with model and time, in the council folder.
+Separate what you observed from what you are assuming. For each premise that could change the verdict, record where you checked it or how to disprove it. Keep expected answers and hidden tests out of reviewer briefs. Give each reviewer a distinct finding prefix. Save the brief and every prompt exactly as sent, with model and time, in the council folder.
 
 ## 5. Round 1: blind, parallel, capped
 

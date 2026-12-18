@@ -32,7 +32,7 @@ What you prepare: the diffs as files in the council folder, a plain-words list o
 
 ### Checking a contract
 
-Give the reviewer responsible for state a specific contradiction to test. Leave a real task open and set its phase label to complete, or make a save fail while a success message is visible. Check the underlying work, the visible status and the result consumed by automation separately. All panels missed this kind of failure in [the historical Planning with Files case](../benchmarks/field/README.md).
+Give the reviewer responsible for state a specific contradiction to test. Leave a real task open and set its phase label to complete, or make a save fail while a success message is visible. Check the underlying work, the visible status and the result consumed by automation separately.
 
 When there are explicit acceptance criteria, freeze them before showing anyone the implementation. Give each rule a short ID. Keep any answer key and test oracle outside the input. If the task permits local testing, have one reviewer vary boundaries, a second exercise state and order across calls, and a third compare a result with an independent computation. Keep each script and its output with the evidence. Run only code you have reviewed and are authorized to execute in a suitable environment.
 
@@ -47,7 +47,7 @@ dispatch	R3	PASS	A van for East skipped an east ticket and took only the East ti
 python scripts/coverage_check.py requirements.tsv --seat Mina=mina.tsv --seat Tao=tao.tsv --seat Rosa=rosa.tsv
 ```
 
-A lone failure triggers investigation even if the other seats pass the check. Missing or unknown answers leave a gap. The command returns 1 for any gap, dispute or failure, 2 for invalid data and 0 when all reviewers support every requirement. Use `--json` for all observations. Reproduce the disputed cases yourself, assign confirmed defects IDs in the review reports, and save the TSVs and outputs under `evidence/` before signing. Keep the CSV majority scores used for controlled comparisons separate from the decision to ship.
+A lone failure triggers investigation even if the other seats pass the check. Missing or unknown answers leave a gap. The command returns 1 for any gap, dispute or failure, 2 for invalid data and 0 when all reviewers support every requirement. Use `--json` for all observations. Reproduce the disputed cases yourself, assign confirmed defects IDs in the review reports, and save the TSVs and outputs under `evidence/` before signing.
 
 ## 4. Technology or platform decision
 

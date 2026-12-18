@@ -26,4 +26,4 @@ Return the decision first. Then give each claim a verdict of **supported**, **co
 
 If the owner revises the idea, keep the original wording and date. Have the relevant reviewers test the revised claim against their own counterexamples. Use the [finding ledger](briefs.md#the-council-block) for any corrections. A weaker claim can be accurate even when the original claim remains false.
 
-[Worked example: Is Council first?](../examples/idea-review.md)
+[Worked example for a meeting bot](../examples/idea-review.md)

@@ -19,7 +19,7 @@ The adapter reads no CLI logins or project files, follows no redirects and ignor
 
 Use your own trusted Ollama server with [cloud features disabled](https://docs.ollama.com/faq) (`OLLAMA_NO_CLOUD=1` on the server). Use HTTP on `127.0.0.1`, `localhost` (sent to `127.0.0.1`) or `[::1]`. Before sending the prompt, the adapter rejects names containing `cloud` and checks [model details](https://docs.ollama.com/api-reference/show-model-details) for a local format and no remote backing. A local proxy can misrepresent those details. Choose a model already installed on the server. Ollama requests use temperature 0.7 with no fixed seed.
 
-For the structured review workflow the runner also supplies an [Ollama JSON schema](https://docs.ollama.com/capabilities/structured-outputs) for valid fields, recheck IDs and statuses. The matched benchmark uses the same plain-text classification task on both sides. Every workflow still validates what came back.
+For the structured review workflow the runner also supplies an [Ollama JSON schema](https://docs.ollama.com/capabilities/structured-outputs) for valid fields, recheck IDs and statuses. Every workflow still validates what came back.
 
 ## If a seat fails
 

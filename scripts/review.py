@@ -1,4 +1,4 @@
-"""Shared brief construction for evidence-only reviewers and the paired benchmark."""
+"""Shared brief construction for evidence-only reviewers."""
 
 # A starter cast for reviewing contracts against code. Override jobs for other domains.
 CAST = {

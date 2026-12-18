@@ -9,7 +9,7 @@ Run these commands from the skill folder with Python 3.10 or later. Pick a priva
 The demo exercises the old and current tally on the same input. It creates two small text files. Check that the old tally leaves nothing open while the new tally keeps both the partial and omitted IDs open.
 
 ```sh
-python benchmarks/demo.py .council/example
+python examples/demo.py .council/example
 python scripts/council.py run .council/review --brief .council/example/before.txt --model ollama:qwen2.5:14b --show-prompts
 python scripts/council.py run .council/review --brief .council/example/before.txt --model ollama:qwen2.5:14b --execute
 ```
