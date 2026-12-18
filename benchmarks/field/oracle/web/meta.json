@@ -1,0 +1,43 @@
+{
+  "repo": "markedjs/marked",
+  "base": "388c322f83910187389b8a55f449a023818d866e",
+  "focus": ["src/Tokenizer.ts"],
+  "focus_lines": "440-818 (_Tokenizer.list)",
+  "task": "Review Marked's Markdown list parsing and default HTML output against its documented CommonMark and GFM behavior.",
+  "run": "node --experimental-transform-types --disable-warning=ExperimentalWarning --input-type=module -e \"import {marked} from './src/marked.ts'; console.log(marked.parse('- test'))\"",
+  "bugs": [
+    {
+      "id": "J1",
+      "fix": "c2b7bb3aa4e3c1c822e8a26731bb93a92b7287a8",
+      "parent": "388c322f83910187389b8a55f449a023818d866e",
+      "title": "Several blank lines after an empty entry split a list",
+      "witness": "- one\n-\n\n\n- two",
+      "expected": "One list with three entries, the middle one empty.",
+      "actual": "Two lists, first with two entries and second with one.",
+      "upstream_test": "test/specs/new/list_item_empty_blank_lines.md",
+      "url": "https://github.com/markedjs/marked/pull/4336"
+    },
+    {
+      "id": "J2",
+      "fix": "5108300eb43a054eda750f95e1769be672110f0a",
+      "parent": "017cd051bc74ca2062891c25edb7b767f8648ade",
+      "title": "A less indented paragraph is swallowed by a list item's open code fence",
+      "witness": "- ~~~\n  log\n follow-up",
+      "expected": "Only log in the code block. The follow-up paragraph is outside the list.",
+      "actual": "The follow-up paragraph renders inside the code block.",
+      "upstream_test": "test/specs/new/list_item_fence_lazy.md",
+      "url": "https://github.com/markedjs/marked/pull/4339"
+    },
+    {
+      "id": "J3",
+      "fix": "da6e21b8b665af85205dda3da2c8074e8d4e9b5e",
+      "parent": "06ec02ef9a7c38d20433806d4f11973eab6c8bc2",
+      "title": "A trailing nonbreaking space escapes the last item and creates a spurious paragraph",
+      "witness": "- total\u00a0",
+      "expected": "The U+00A0 remains in the list item. No paragraph follows.",
+      "actual": "The U+00A0 is rendered as a separate paragraph outside the list.",
+      "upstream_test": "test/specs/new/list_unicode_whitespace.md",
+      "url": "https://github.com/markedjs/marked/pull/4352"
+    }
+  ]
+}

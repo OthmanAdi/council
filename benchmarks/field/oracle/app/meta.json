@@ -1,0 +1,44 @@
+{
+  "repo": "django/django",
+  "base": "57d05f94c36fd88378e94470e13d1e1dc935748a",
+  "focus": [
+    "django/utils/dateparse.py",
+    "tests/utils_tests/test_dateparse.py"
+  ],
+  "task": "Review Django’s date, time, datetime and duration parsing utilities for functional defects affecting application data and input validation.",
+  "bugs": [
+    {
+      "id": "A1",
+      "fix": "2a76f4313423a3b91caade4fce71790630ef9152",
+      "title": "The day component of a negative ISO 8601 duration is added instead of subtracted.",
+      "witness": "parse_duration('-P1D')",
+      "expected": "datetime.timedelta(days=-1)",
+      "actual": "datetime.timedelta(days=1)",
+      "issue": 32269,
+      "function": "parse_duration",
+      "argument": "-P1D"
+    },
+    {
+      "id": "A2",
+      "fix": "cf6774a53b40243d35183b4300a9385b68fd8c75",
+      "title": "Malformed times with trailing characters are silently accepted as a valid prefix.",
+      "witness": "parse_time('00:05:')",
+      "expected": "None",
+      "actual": "datetime.time(0, 5)",
+      "issue": 32904,
+      "function": "parse_time",
+      "argument": "00:05:"
+    },
+    {
+      "id": "A3",
+      "fix": "4fd3044ca0135da903a70dfb66992293f529ecf1",
+      "title": "An invalid decimal separator in an ISO duration reaches float conversion and raises ValueError.",
+      "witness": "parse_duration('P3(3D')",
+      "expected": "None",
+      "actual": "ValueError: could not convert string to float: '3(3'",
+      "issue": 33368,
+      "function": "parse_duration",
+      "argument": "P3(3D"
+    }
+  ]
+}

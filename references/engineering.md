@@ -32,6 +32,8 @@ What you prepare: the diffs as files in the council folder, a plain-words list o
 
 ### Checking a contract
 
+Give the reviewer responsible for state a specific contradiction to test. Leave a real task open and set its phase label to complete, or make a save fail while a success message is visible. Check the underlying work, the visible status and the result consumed by automation separately. All panels missed this kind of failure in [the historical Planning with Files case](../benchmarks/field/README.md).
+
 When there are explicit acceptance criteria, freeze them before showing anyone the implementation. Give each rule a short ID. Keep any answer key and test oracle outside the input. If the task permits local testing, have one reviewer vary boundaries, a second exercise state and order across calls, and a third compare a result with an independent computation. Keep each script and its output with the evidence. Run only code you have reviewed and are authorized to execute in a suitable environment.
 
 For each claim, require an input, expected outcome and observation. A restatement of the requirement proves nothing. Mark an untested premise `UNKNOWN`. For shared checks, use one UTF-8 TSV file per reviewer with four tab-separated columns, no header. The scope file has just the first two columns, one row per required check.

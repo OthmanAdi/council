@@ -55,7 +55,7 @@ class GateTest(unittest.TestCase):
 
     def token(self):
         msg = self.gate("check", "--min-lines", "1", status=1)
-        self.assertIn("Run Named Council", msg)
+        self.assertIn("Run Council", msg)
         return re.search("Staged review ID ([a-f0-9]{16})", msg).group(1)
 
     def sign(self, token, *args, status=0):

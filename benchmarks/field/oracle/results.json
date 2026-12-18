@@ -1,0 +1,86 @@
+{
+  "sha256": {
+    "app": "7fce9bf3b86b52c30be6c0ad9e935eb0d6ff4562be5c2cafd1810848439ce148",
+    "A1": "0de5977377195da9d3db2b844256e11bcda685e20611ba2b375210a4a8710622",
+    "A2": "98bc80f3939ef82f200a67212b6821791d415391b5dd1f7474f0bc3cecbdf585",
+    "A3": "b5d2385d31e910730acf5943129ac540d2ed55cd6ffc9ccbe3b526eaa117ff87",
+    "cli": "5d7569a7c4e8a75b0650c09069582feb8a2dc4f919db36afca6ec3cf27f0bc1e",
+    "G1": "c71150d3090e3ea33e10adec9db3941dcfbcc18282e1651b86cf45062dc3238f",
+    "G2": "2378db25887f96177d69b47e98fd0630b9db86110f448713833a900bc7bbceb0",
+    "G3": "0b918d6625e12b747b134ddbbdb081c08e4b9931cb04cd6faf5a960d73f7c910",
+    "pwf": "32759f1051ab819e423712e6b998660defbd47568561b00e512ae8684ee83946",
+    "P1": "d676ae7d11ee71d2555b404aea9f2ee027479b465fc50a35dc0703d0bf9943bd",
+    "P2": "7406bc1c68108346a114fc99d1ec013c96d878cc7f9c8c0ef1cbdea2a3f295da",
+    "P3": "77b939d738fa27b92279549fd5c16f344ff196c4a19bc6453eace1b1ae9cd5bb",
+    "web": "718803b5d88f36bd65bbf662ca1d0a49699e4535c4b4c4abe63ac00ac202d101",
+    "J1": "2a1360238abd3162233618fea93ac51ad37610d7ee53e742a06f59c4a77936c9",
+    "J2": "0f8d6bd0aebc6333271c11f5feedd28b3c1308bdd17059d7f4ef4f3a1ba556ce",
+    "J3": "550df62d946fcc94fe672cb33273f633538d1d53633e5ef868ecf035b2ca7d4b"
+  },
+  "A1": {
+    "before": "datetime.timedelta(days=1)",
+    "after": "datetime.timedelta(days=-1)"
+  },
+  "A2": {
+    "before": "datetime.time(0, 5)",
+    "after": "None"
+  },
+  "A3": {
+    "before": "ValueError: could not convert string to float: '3(3'",
+    "after": "None"
+  },
+  "G1": {
+    "before": "panic: assignment to entry in nil map",
+    "after": "a=1 b=2"
+  },
+  "G2": {
+    "before": "accepted; a=first b= default= changed=true",
+    "after": "rejected; default=retained changed=false"
+  },
+  "G3": {
+    "before": "[key=value]",
+    "after": "[key=value ]"
+  },
+  "P1": {
+    "before": [
+      0,
+      "[planning-with-files] ALL PHASES COMPLETE (1/1). If the user has additional work, add new phases to task_plan.md before starting."
+    ],
+    "after": [
+      0,
+      "[planning-with-files] Task in progress (1/2 phases complete). Update progress.md before stopping."
+    ]
+  },
+  "P2": {
+    "before": [
+      1,
+      "[planning-with-files] Plan format invalid: use ### Phase headings with exactly one native status per phase."
+    ],
+    "after": [
+      0,
+      "[planning-with-files] Plan format valid (1 phases)."
+    ]
+  },
+  "P3": {
+    "before": [
+      0,
+      "[planning-with-files] ALL PHASES COMPLETE (1/1). If the user has additional work, add new phases to task_plan.md before starting."
+    ],
+    "after": [
+      0,
+      "[planning-with-files] Task in progress (0/1 phases complete). Update progress.md before stopping."
+    ]
+  },
+  "J1": {
+    "before": "<ul>\n<li>one</li>\n<li></li>\n</ul>\n<ul>\n<li>two</li>\n</ul>\n",
+    "after": "<ul>\n<li><p>one</p>\n</li>\n<li></li>\n<li><p>two</p>\n</li>\n</ul>\n"
+  },
+  "J2": {
+    "before": "<ul>\n<li><pre><code>log\n follow-up\n</code></pre>\n</li>\n</ul>\n",
+    "after": "<ul>\n<li><pre><code>log\n</code></pre>\n</li>\n</ul>\n<p> follow-up</p>\n"
+  },
+  "J3": {
+    "before": "<ul>\n<li>total</li>\n</ul>\n<p>\u00a0</p>\n",
+    "after": "<ul>\n<li>total\u00a0</li>\n</ul>\n"
+  }
+}

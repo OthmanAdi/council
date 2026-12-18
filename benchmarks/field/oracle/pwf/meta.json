@@ -1,0 +1,34 @@
+{
+  "repo": "OthmanAdi/planning-with-files",
+  "base": "ff36ab8b95e480c4cd3f671504d9edec53658c86",
+  "focus": [
+    "scripts/check-complete.ps1"
+  ],
+  "task": "Review the PowerShell plan completion checker used by engineers who maintain Markdown task plans. Assess validation and the ordinary completion report for real project plans. Exclude the optional stop-gate policy and mirrored copies.",
+  "bugs": [
+    {
+      "id": "P1",
+      "fix": "db0747215c4f713dae18e9b5d9ae2302baf6be57",
+      "title": "A pending phase with a valid indented ATX heading disappears from the report",
+      "witness": "pwsh -NoProfile -File scripts/check-complete.ps1 -PlanFile task_plan.md\n\ntask_plan.md\n### Phase 1: Release\n**Status:** complete\n  ### Phase 2: Test\n**Status:** pending\n",
+      "expected": "Task in progress (1/2 phases complete)",
+      "actual": "ALL PHASES COMPLETE (1/1)"
+    },
+    {
+      "id": "P2",
+      "fix": "0fd1ce9c7e229c7788a3967f90aaa3472a698840",
+      "title": "A quoted status example invalidates a legitimate active phase",
+      "witness": "pwsh -NoProfile -File scripts/check-complete.ps1 -PlanFile task_plan.md -Validate\n\ntask_plan.md\n### Phase 1: Test\n**Status:** in_progress\n> Expected output: [complete]\n",
+      "expected": "Plan format valid (1 phases)",
+      "actual": "Plan format invalid"
+    },
+    {
+      "id": "P3",
+      "fix": "53d7959f490db46c772b6bcac58a8a24d4638975",
+      "title": "The completion report certifies a phase with an unchecked task",
+      "witness": "pwsh -NoProfile -File scripts/check-complete.ps1 -PlanFile task_plan.md\n\ntask_plan.md\n### Phase 1: Release\n- [x] Build\n- [ ] Verify implementation\n**Status:** complete\n",
+      "expected": "Task in progress (0/1 phases complete)",
+      "actual": "ALL PHASES COMPLETE (1/1)"
+    }
+  ]
+}

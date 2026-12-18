@@ -47,7 +47,7 @@ def reports(folder: Path) -> str:
     """Bind the reports, provider briefs and optional local evidence to the sign-off."""
     files = tally.report_files(folder)
     if not files:
-        raise ValueError("No reports. Run Named Council on the staged changes.")
+        raise ValueError("No reports. Run Council on the staged changes.")
     for name in ("brief-1.txt", "brief-2.txt", "BRIEF.md", "BRIEF-ROUND2.md"):
         if (folder / name).exists():
             files.append(folder / name)
@@ -98,7 +98,7 @@ def review(args: argparse.Namespace) -> None:
         if lines < args.min_lines and not special:
             print(f"{lines} lines changed, below the {args.min_lines}-line review threshold.")
             return
-        raise ValueError("Run Named Council on the staged changes. After review, sign this ID.")
+        raise ValueError("Run Council on the staged changes. After review, sign this ID.")
 
     before = reports(args.run)
     result = tally.build(args.run, expected=args.expect)
@@ -134,7 +134,7 @@ def main() -> int:
     try:
         review(args)
     except (OSError, ValueError, subprocess.CalledProcessError) as exc:
-        print(f"Named Council blocked the commit. {exc}", file=sys.stderr)
+        print(f"Council blocked the commit. {exc}", file=sys.stderr)
         return 1
     return 0
 

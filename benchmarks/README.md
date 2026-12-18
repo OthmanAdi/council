@@ -1,8 +1,10 @@
-# What the councils caught
+# Earlier small-project tests
+
+For the real project comparison, start with [twelve historical bugs on four repositories](field/README.md). These earlier tests exercise the scoring rules on small, controlled inputs.
 
 Five small Python projects cover queue ordering, print billing, sensor data, room scheduling and [the historical tally](projects/legacy.py). The suite has 30 requirements, eight failing and 22 passing, including one completely clean project. [Executable checks](truth.py) supply the labels. The historical code is an excerpt from this repository at 4b6df62.
 
-| Conditions | Named Council | Hex | Defect detections | False alarms |
+| Conditions | Council | Hex | Defect detections | False alarms |
 |---|---:|---:|---|---|
 | [Qwen 2.5 14B, text](RESULTS.md) | 44/60 | 43/60 | 1/16 each | 1 vs 2 |
 | [Qwen 2.5 3B, text](small/RESULTS.md) | 38/60 | 35/60 | 3/16 vs 2/16 | 8 vs 6 |

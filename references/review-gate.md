@@ -26,7 +26,7 @@ Signing requires a passing strict tally. It writes `review-receipt.json` in the 
 Add the **check** command to your existing pre-commit workflow and propagate its exit status. For a shell hook that loads a trusted skill from a fixed location, one line might read
 
 ```sh
-python "$HOME/.agents/skills/named-council/scripts/review_gate.py" check .council/current --expect Ayo --expect Lea || exit 1
+python "$HOME/.agents/skills/council/scripts/review_gate.py" check .council/current --expect Ayo --expect Lea || exit 1
 ```
 
 Without a receipt, the default trigger is 50 staged lines added and deleted in total. Renames count as a deletion and an addition. A binary file, a mode-only change or an empty file also triggers review. Use `--min-lines 1` for every change. An existing receipt is checked on any staged change, even below the threshold. An empty staged diff passes without a review.

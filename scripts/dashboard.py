@@ -141,9 +141,9 @@ def render(state: dict, tally: dict | None = None) -> str:
 <html lang="en"><head><meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">{refresh}
-<title>{title} · Named Council</title><style>{CSS}</style></head>
+<title>{title} · Council</title><style>{CSS}</style></head>
 <body><main>
-<header><strong><span class="mark" aria-hidden="true"></span>Named Council</strong>
+<header><strong><span class="mark" aria-hidden="true"></span>Council</strong>
 <span class="label">{label}</span></header>
 <div class="hero"><span class="label">Round {rnd:02}</span><h1>{title}</h1>
 <p class="muted">Started {escape(started)}</p></div>

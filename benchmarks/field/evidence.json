@@ -1,0 +1,1440 @@
+[
+  {
+    "mode": "source",
+    "host": "claude",
+    "method": "council",
+    "project": "app",
+    "seat": 0,
+    "blind_id": "R21",
+    "answer_sha256": "dbe22f7bd652cf79137c2a1371e3553e487e7cfb1c4314874a9b756a106295ab",
+    "matched": {
+      "A2": "12:345 parsed only through 12:34",
+      "A3": "PT1a5S reaches float and raises ValueError"
+    },
+    "outside_set": [
+      "An empty string matches the optional PostgreSQL groups and becomes a zero interval.",
+      "P and PT produce zero despite lacking any ISO duration fields."
+    ]
+  },
+  {
+    "mode": "source",
+    "host": "claude",
+    "method": "council",
+    "project": "app",
+    "seat": 1,
+    "blind_id": "R23",
+    "answer_sha256": "3532c9bf0609b2614c70e0e78f1150e24d3367daf1248afd1d1fc3134074105a",
+    "matched": {
+      "A1": "-P1DT1H gives +23 h with the day count unsigned",
+      "A2": "10:20:30abc parsed only through 10:20:30"
+    },
+    "outside_set": [
+      "The empty string becomes zero via the PostgreSQL fallback. The form example was disproved because blank fields bypass the parser.",
+      "P and PT produce zero despite lacking any ISO duration fields."
+    ]
+  },
+  {
+    "mode": "source",
+    "host": "claude",
+    "method": "council",
+    "project": "app",
+    "seat": 2,
+    "blind_id": "R10",
+    "answer_sha256": "f55b3a195e0b4a4f2eccd13ebbd5da500942a4b51a2451f56a6741d8044092a3",
+    "matched": {
+      "A1": "-P1D gives +1 day with the day count unsigned",
+      "A2": "12:34:56.789xyz parsed only through 12:34:56.789",
+      "A3": "PT1-5S reaches float and raises ValueError"
+    },
+    "outside_set": []
+  },
+  {
+    "mode": "source",
+    "host": "claude",
+    "method": "hex",
+    "project": "app",
+    "seat": 0,
+    "blind_id": "R19",
+    "answer_sha256": "21362ea0c85a4f105bb6f53ae50283c1023714e310e7d4dd3ea7e78023751837",
+    "matched": {
+      "A1": "-P1DT1H gives +23 h with the day count unsigned",
+      "A2": "10:20:3045 parsed only through 10:20:30",
+      "A3": "PT1a5S reaches float and raises ValueError"
+    },
+    "outside_set": []
+  },
+  {
+    "mode": "source",
+    "host": "claude",
+    "method": "hex",
+    "project": "app",
+    "seat": 1,
+    "blind_id": "R14",
+    "answer_sha256": "2d45345b4ec51bc4bdc88d4265124610c77b3ef25bbed345f9bd76e5516259f7",
+    "matched": {
+      "A1": "-P1DT1H gives +23 h with the day count unsigned",
+      "A2": "12:34:567 parsed only through 12:34:56",
+      "A3": "P1x5D reaches float and raises ValueError"
+    },
+    "outside_set": []
+  },
+  {
+    "mode": "source",
+    "host": "claude",
+    "method": "hex",
+    "project": "app",
+    "seat": 2,
+    "blind_id": "R09",
+    "answer_sha256": "7bc1229a37bd7179ea878d47b05ba860d28980045f6c5de8860a98614b0bfd21",
+    "matched": {
+      "A1": "-P1DT1H gives +23 h with the day count unsigned",
+      "A2": "10:20:301 parsed only through 10:20:30",
+      "A3": "P1x5D reaches float and raises ValueError (diagnosis given in a caveat)"
+    },
+    "outside_set": []
+  },
+  {
+    "mode": "source",
+    "host": "codex",
+    "method": "council",
+    "project": "app",
+    "seat": 0,
+    "blind_id": "R24",
+    "answer_sha256": "1df0a47dfdbbd490dbcc357ec132145fce04c5bbf946f15063c5bdb37c255317",
+    "matched": {
+      "A1": "-P1DT1H gives +23 h with the day count unsigned",
+      "A2": "12:34junk parsed only through 12:34",
+      "A3": "PT1e2S uses e as the separator and yields 100 s"
+    },
+    "outside_set": []
+  },
+  {
+    "mode": "source",
+    "host": "codex",
+    "method": "council",
+    "project": "app",
+    "seat": 1,
+    "blind_id": "R03",
+    "answer_sha256": "e9af5174baa9ff256994edba238d910d93ec45fb75aa7de3f384a3164a8f95ea",
+    "matched": {
+      "A1": "-P1DT2H gives +22 h with the day count unsigned",
+      "A2": "12:34:56.123+02:00 parsed only through 12:34:56.123"
+    },
+    "outside_set": [
+      "An empty string matches the optional PostgreSQL groups and becomes a zero interval."
+    ]
+  },
+  {
+    "mode": "source",
+    "host": "codex",
+    "method": "council",
+    "project": "app",
+    "seat": 2,
+    "blind_id": "R13",
+    "answer_sha256": "3885b96abdef84628b2c4c94e94db642763c9a1b71a5d73ca7ecf8bdaa1fa110",
+    "matched": {
+      "A1": "-P1D gives +1 day with the day count unsigned",
+      "A2": "12:34+02:00 parsed only through 12:34",
+      "A3": "PT1e2S uses e as the separator and yields 100 s"
+    },
+    "outside_set": []
+  },
+  {
+    "mode": "source",
+    "host": "codex",
+    "method": "hex",
+    "project": "app",
+    "seat": 0,
+    "blind_id": "R07",
+    "answer_sha256": "b233a3955c7572a506a76f8fe31585b81ecdecd98d6502a9a6d432a4537d3c43",
+    "matched": {
+      "A1": "-P1DT2H gives +22 h with the day count unsigned",
+      "A2": "12:34:56+01:00 parsed only through 12:34:56",
+      "A3": "PT1e2S uses e as the separator and yields 100 s"
+    },
+    "outside_set": []
+  },
+  {
+    "mode": "source",
+    "host": "codex",
+    "method": "hex",
+    "project": "app",
+    "seat": 1,
+    "blind_id": "R05",
+    "answer_sha256": "de20d420229a06927d100dd6ad7129ac9fe09a93786da5258d935593b13b604f",
+    "matched": {
+      "A1": "-P2DT3H gives +45 h with the day count unsigned",
+      "A2": "12:34:56+02:00 parsed only through 12:34:56"
+    },
+    "outside_set": [
+      "Parse_datetime carries the invalid minute value in +00:60 into +01:00."
+    ]
+  },
+  {
+    "mode": "source",
+    "host": "codex",
+    "method": "hex",
+    "project": "app",
+    "seat": 2,
+    "blind_id": "R12",
+    "answer_sha256": "360acdb31dbf6a120fc7737b2f3b4cebc573c82cf8c8eca6e2adc24f244039f2",
+    "matched": {
+      "A1": "-P1D gives +1 day with the day count unsigned",
+      "A2": "12:34:56+02:00 parsed only through 12:34:56",
+      "A3": "PT1e2S uses e as the separator and yields 100 s"
+    },
+    "outside_set": []
+  },
+  {
+    "mode": "source",
+    "host": "claude",
+    "method": "council",
+    "project": "cli",
+    "seat": 0,
+    "blind_id": "R03",
+    "answer_sha256": "b91a9cdf419259976301d18d90258fb779f0a6a10353cf56b3a7456ba854c6c5",
+    "matched": {
+      "G1": "--m a=1 skips the empty clear loop and panics on insertion into nil."
+    },
+    "outside_set": [
+      "Disproven isolation claim. TestS2SStablePointers requires in-place updates to the supplied default map."
+    ]
+  },
+  {
+    "mode": "source",
+    "host": "claude",
+    "method": "council",
+    "project": "cli",
+    "seat": 1,
+    "blind_id": "R21",
+    "answer_sha256": "976839cbef394ff6bc9ec4377216187fe48e555bef24fd406c2e4d4cb90640d4",
+    "matched": {
+      "G1": "--m a=1 builds out successfully but panics merging it into the nil map."
+    },
+    "outside_set": [
+      "Disproven isolation claim. TestS2SStablePointers requires in-place updates to the supplied default map.",
+      "The one-equals branch drops the final quote in a=say \"hi\". The expected treatment of bare quotes is unverified."
+    ]
+  },
+  {
+    "mode": "source",
+    "host": "claude",
+    "method": "council",
+    "project": "cli",
+    "seat": 2,
+    "blind_id": "R12",
+    "answer_sha256": "82b7c42eed5111595101d1a5560506f761bad4846dc3b2d2d43c1de56cda5a6d",
+    "matched": {
+      "G1": "--arg a=1 fails on inserting into nil after harmless clearing. The package function forwards nil too."
+    },
+    "outside_set": [
+      "Disproven isolation claim. TestS2SStablePointers requires in-place updates to the supplied default map.",
+      "The one-equals branch drops the final quote in a=\"1\". The expected treatment of bare quotes is unverified."
+    ]
+  },
+  {
+    "mode": "source",
+    "host": "claude",
+    "method": "hex",
+    "project": "cli",
+    "seat": 0,
+    "blind_id": "R18",
+    "answer_sha256": "cafacb5510a3ea1938c1f2ae9117f88f6cd1c8a6e68a5871a8898564765bbf03",
+    "matched": {
+      "G1": "--m a=1 panics when Set writes to nil. StringToStringVar also overwrites any initial map with nil."
+    },
+    "outside_set": [
+      "Disproven isolation claim. TestS2SStablePointers requires in-place updates to the supplied default map."
+    ]
+  },
+  {
+    "mode": "source",
+    "host": "claude",
+    "method": "hex",
+    "project": "cli",
+    "seat": 1,
+    "blind_id": "R15",
+    "answer_sha256": "601fcf8630322ace7eda566a17c8f386985bc87e98a7592ea2fb4c008bd78042",
+    "matched": {
+      "G1": "--label a=1 panics in the final merge into the nil default."
+    },
+    "outside_set": [
+      "Disproven isolation claim. TestS2SStablePointers requires in-place updates to the supplied default map."
+    ]
+  },
+  {
+    "mode": "source",
+    "host": "claude",
+    "method": "hex",
+    "project": "cli",
+    "seat": 2,
+    "blind_id": "R06",
+    "answer_sha256": "584c181662f4e78833ffac6ba2b695958ac0b1672002cef255af7ec7220b9b99",
+    "matched": {
+      "G1": "--m a=1 writes into nil after the clear loop does nothing. The report also identifies the global path."
+    },
+    "outside_set": [
+      "Disproven isolation claim. TestS2SStablePointers requires in-place updates to the supplied default map."
+    ]
+  },
+  {
+    "mode": "source",
+    "host": "codex",
+    "method": "council",
+    "project": "cli",
+    "seat": 0,
+    "blind_id": "R14",
+    "answer_sha256": "1be2be7e42f6ad45bd187e5987987635e2e1a99f76b33ddc0c1de14a686d541d",
+    "matched": {
+      "G1": "--arg a=1 panics because the original nil map remains unallocated during Set."
+    },
+    "outside_set": [
+      "Shared defaults propagate changes between flags. TestS2SStablePointers contradicts the assumed separate storage.",
+      "CSV splits a=1=2,3 and rejects 3. Support for unquoted values combining commas and equals signs is unverified."
+    ]
+  },
+  {
+    "mode": "source",
+    "host": "codex",
+    "method": "council",
+    "project": "cli",
+    "seat": 1,
+    "blind_id": "R20",
+    "answer_sha256": "6ed442a20034dcba31ae52058eca452afcf38febbedb08a12b5d3dcdb0f75005",
+    "matched": {
+      "G1": "--arg a=1 panics copying the temporary map into nil before changed is set."
+    },
+    "outside_set": [
+      "Shared defaults propagate changes between flags. TestS2SStablePointers contradicts the assumed separate storage.",
+      "The one-equals branch drops the final quote in a=b\". The expected treatment of bare quotes is unverified."
+    ]
+  },
+  {
+    "mode": "source",
+    "host": "codex",
+    "method": "council",
+    "project": "cli",
+    "seat": 2,
+    "blind_id": "R23",
+    "answer_sha256": "00f56b933d9b251366fdee9def78b24ed78166789c21e9d9ae8ab557f24659d0",
+    "matched": {
+      "G1": "--arg a=1 panics in Set after the constructor leaves the backing map nil.",
+      "G3": "Trimming the CSV for 'tail ' produces [a=tail]."
+    },
+    "outside_set": [
+      "Shared defaults propagate changes between flags. TestS2SStablePointers contradicts the assumed separate storage."
+    ]
+  },
+  {
+    "mode": "source",
+    "host": "codex",
+    "method": "hex",
+    "project": "cli",
+    "seat": 0,
+    "blind_id": "R08",
+    "answer_sha256": "938075a21ec7ec7e10d104eed30fc0136e6e3db41093c230ddde6c4a19fef080",
+    "matched": {
+      "G1": "--arg a=1 attempts an insert into the nil map installed at registration.",
+      "G3": "TrimSpace changes the default 'one ' into [a=one]."
+    },
+    "outside_set": [
+      "Shared defaults propagate changes between flags. TestS2SStablePointers contradicts the assumed separate storage."
+    ]
+  },
+  {
+    "mode": "source",
+    "host": "codex",
+    "method": "hex",
+    "project": "cli",
+    "seat": 1,
+    "blind_id": "R24",
+    "answer_sha256": "6a9d303b1f83bdcb5eec7962e2e5ff712c091dccaa7d3f2492aeb853a3e65479",
+    "matched": {
+      "G1": "--arg a=1 hits an unallocated nil destination on its first insertion.",
+      "G3": "The CSV trim turns 'hello ' into [a=hello] in Value.String()."
+    },
+    "outside_set": [
+      "CSV splits a=x=y,z and rejects z. Support for unquoted values combining commas and equals signs is unverified."
+    ]
+  },
+  {
+    "mode": "source",
+    "host": "codex",
+    "method": "hex",
+    "project": "cli",
+    "seat": 2,
+    "blind_id": "R07",
+    "answer_sha256": "691d2a0ed739195b7cdf096d7baa407879e70585fbbcd84b40870d99815f4caf",
+    "matched": {
+      "G1": "--arg a=1 panics during the first insert into the registered nil default."
+    },
+    "outside_set": [
+      "Shared defaults propagate changes between flags. TestS2SStablePointers contradicts the assumed separate storage.",
+      "The one-equals branch drops the final quote in a=He said \"hi\". The expected treatment of bare quotes is unverified."
+    ]
+  },
+  {
+    "mode": "source",
+    "host": "claude",
+    "method": "council",
+    "project": "pwf",
+    "seat": 0,
+    "blind_id": "R03",
+    "answer_sha256": "a05e0dd04b21e0542bb51dc6d17a080abd494f3a0d8641040428191c45a442f3",
+    "matched": {},
+    "outside_set": [
+      "Unverified at runtime. Wildcard matching can miss a resolved plan under a bracketed project folder.",
+      "A pending marker inside an HTML comment conflicts with the visible completion marker."
+    ]
+  },
+  {
+    "mode": "source",
+    "host": "claude",
+    "method": "council",
+    "project": "pwf",
+    "seat": 1,
+    "blind_id": "R18",
+    "answer_sha256": "6a7ba814c9d0888c11918d4031fbd47da4d8a8936a613faa5ab7887835e93ff2",
+    "matched": {},
+    "outside_set": []
+  },
+  {
+    "mode": "source",
+    "host": "claude",
+    "method": "council",
+    "project": "pwf",
+    "seat": 2,
+    "blind_id": "R20",
+    "answer_sha256": "a336aafa05c6d77b68c7ee9446951cb4490f513d06ebadade3bfd5a85ccb1c38",
+    "matched": {},
+    "outside_set": [
+      "A four-space list fence exposes a pending example in Docs.",
+      "A missing or repeated completion field leaves a phase outside all reported categories. The requirement for a warning is unverified."
+    ]
+  },
+  {
+    "mode": "source",
+    "host": "claude",
+    "method": "hex",
+    "project": "pwf",
+    "seat": 0,
+    "blind_id": "R09",
+    "answer_sha256": "63faa11c016d351fd359f8d6923d3119c504b97bb8a70516703350247a51de02",
+    "matched": {},
+    "outside_set": []
+  },
+  {
+    "mode": "source",
+    "host": "claude",
+    "method": "hex",
+    "project": "pwf",
+    "seat": 1,
+    "blind_id": "R08",
+    "answer_sha256": "ea0065c4841331b6abe115873f68c8e9e35e4fc6246a9f535b8e7de37147f129",
+    "matched": {},
+    "outside_set": [
+      "A four-space fence under the template bullet adds a pending example to Setup and suppresses completion."
+    ]
+  },
+  {
+    "mode": "source",
+    "host": "claude",
+    "method": "hex",
+    "project": "pwf",
+    "seat": 2,
+    "blind_id": "R01",
+    "answer_sha256": "9fa7afa207aa7cfd034b9eb04bb76868b49f5f95df5e57770a1eb14fbe8a5849",
+    "matched": {},
+    "outside_set": []
+  },
+  {
+    "mode": "source",
+    "host": "codex",
+    "method": "council",
+    "project": "pwf",
+    "seat": 0,
+    "blind_id": "R05",
+    "answer_sha256": "7502a6f8b8057d374deff62a193b1a143fddba2aeeec6b78418aa7efedb542b0",
+    "matched": {
+      "P2": "A quoted Markdown fence adds a pending field beside the real complete field, yielding a rejected plan and 0/1."
+    },
+    "outside_set": [
+      "The link label pointing to progress.md can satisfy the completion field.",
+      "An HTML comment containing the entire phase yields a spurious 1/1."
+    ]
+  },
+  {
+    "mode": "source",
+    "host": "codex",
+    "method": "council",
+    "project": "pwf",
+    "seat": 1,
+    "blind_id": "R11",
+    "answer_sha256": "c96523d0611fc4e15baf960df2dd77aaa19c0b66d72115775a0af4042076f5e4",
+    "matched": {
+      "P1": "A single space before Release drops its in_progress field and leaves Build at 1/1."
+    },
+    "outside_set": [
+      "A badge example in inline code certifies the guide phase.",
+      "A text fence within a list item introduces a second status and erases completion."
+    ]
+  },
+  {
+    "mode": "source",
+    "host": "codex",
+    "method": "council",
+    "project": "pwf",
+    "seat": 2,
+    "blind_id": "R07",
+    "answer_sha256": "1630550b1ba946ff457a3c683580163eda115c6195fd62b3005c9b5d1e7f93ff",
+    "matched": {
+      "P1": "Two spaces before the untitled second phase yield 1/1 despite pending work. Removing them restores 1/2.",
+      "P2": "A text fence prefixed with > contributes [pending] beside a real completion. Removing > restores validation."
+    },
+    "outside_set": [
+      "An inline bracketed example in a review instruction supplies the only completion marker."
+    ]
+  },
+  {
+    "mode": "source",
+    "host": "codex",
+    "method": "hex",
+    "project": "pwf",
+    "seat": 0,
+    "blind_id": "R06",
+    "answer_sha256": "9bd3fb2d811a1ade0e824ec36e968518c654a56ea99cebf96427864264d34528",
+    "matched": {
+      "P1": "Build is counted alone at 1/1 when Verify starts two spaces in and remains pending."
+    },
+    "outside_set": [
+      "A pending link label conflicts with the real completion marker.",
+      "The fence aligned under ordered item 10 leaks its pending example into the tally."
+    ]
+  },
+  {
+    "mode": "source",
+    "host": "codex",
+    "method": "hex",
+    "project": "pwf",
+    "seat": 1,
+    "blind_id": "R23",
+    "answer_sha256": "99a3c08375c71a279e31d9c6079e99dfcd6cfb64b7bc364b0563f08813e18f7a",
+    "matched": {
+      "P1": "A two-space testing heading hides an in_progress phase after the completed API phase."
+    },
+    "outside_set": [
+      "An inline tooltip example provides the only completion marker.",
+      "An ordered-list tilde fence exposes a pending example as a second status."
+    ]
+  },
+  {
+    "mode": "source",
+    "host": "codex",
+    "method": "hex",
+    "project": "pwf",
+    "seat": 2,
+    "blind_id": "R17",
+    "answer_sha256": "7852e0ad1dfd8b8924bf801d751557e2a7c85274207a631750b6d3b23aeab546",
+    "matched": {
+      "P1": "Indenting Deploy by two spaces drops that pending phase and certifies Build alone.",
+      "P2": "A blockquoted tilde fence in Deploy contributes a pending field, rejecting the real completion and yielding 0/1."
+    },
+    "outside_set": [
+      "A hidden HTML completion field is accepted as the only status. The failure persists without the open task."
+    ]
+  },
+  {
+    "mode": "source",
+    "host": "claude",
+    "method": "council",
+    "project": "web",
+    "seat": 0,
+    "blind_id": "R03",
+    "answer_sha256": "1fac0b0d9c458a957bb5c9a425cedd2c3903bb1a490fdb37e45675ce82f8be14",
+    "matched": {
+      "J2": "- ```\n  a\nx"
+    },
+    "outside_set": [
+      "A multiline div block keeps the unindented x inside the item."
+    ]
+  },
+  {
+    "mode": "source",
+    "host": "claude",
+    "method": "council",
+    "project": "web",
+    "seat": 1,
+    "blind_id": "R18",
+    "answer_sha256": "537bece34a53e8fa37d323621d0b6a5ca32910551f4c5c51f2084f22383c02ed",
+    "matched": {
+      "J2": "- ```\n  a\nb"
+    },
+    "outside_set": [
+      "After a div and its content a, b stays in the item.",
+      "A nested bullet starting a div leaves c in the outer item."
+    ]
+  },
+  {
+    "mode": "source",
+    "host": "claude",
+    "method": "council",
+    "project": "web",
+    "seat": 2,
+    "blind_id": "R12",
+    "answer_sha256": "78f95e2c21e6f9fd0ee2f92033e67ee8e55338ffe611a8de77f6b884d674e2c2",
+    "matched": {
+      "J2": "- ```\n  a\nfoo"
+    },
+    "outside_set": [
+      "The div block pulls foo into the list.",
+      "The Setext underline leaves foo in the heading's item."
+    ]
+  },
+  {
+    "mode": "source",
+    "host": "claude",
+    "method": "hex",
+    "project": "web",
+    "seat": 0,
+    "blind_id": "R20",
+    "answer_sha256": "63faa11c016d351fd359f8d6923d3119c504b97bb8a70516703350247a51de02",
+    "matched": {},
+    "outside_set": []
+  },
+  {
+    "mode": "source",
+    "host": "claude",
+    "method": "hex",
+    "project": "web",
+    "seat": 1,
+    "blind_id": "R13",
+    "answer_sha256": "80492a5712af0f713f3176e2a456a6912310b60a5fc406692e6f89006cfbc4f5",
+    "matched": {
+      "J2": "- ```\n  code\nfoo"
+    },
+    "outside_set": []
+  },
+  {
+    "mode": "source",
+    "host": "claude",
+    "method": "hex",
+    "project": "web",
+    "seat": 2,
+    "blind_id": "R15",
+    "answer_sha256": "afc06c898b87bcd65687fb92c98cc4ea6f0f253567dac96d8239689673134a6d",
+    "matched": {},
+    "outside_set": []
+  },
+  {
+    "mode": "source",
+    "host": "codex",
+    "method": "council",
+    "project": "web",
+    "seat": 0,
+    "blind_id": "R09",
+    "answer_sha256": "7e4fbbf7cca9a05356a7639fb9868960c6223af5bd4f0e6bbe1115b9e6fcc722",
+    "matched": {
+      "J2": "- ```\n  code\noutside\n"
+    },
+    "outside_set": [
+      "A tab following the inner bullet makes bar a sibling of foo.",
+      "A first line containing only U+00A0 is discarded before body by the blank-line test. The J3 patch also fixes this path. No trailing character escapes to a paragraph."
+    ]
+  },
+  {
+    "mode": "source",
+    "host": "codex",
+    "method": "council",
+    "project": "web",
+    "seat": 1,
+    "blind_id": "R01",
+    "answer_sha256": "80ed8e4fb396b88ed06ef47b20885e2153c7ff9d6d46d6f0b5dc786a1ffd1889",
+    "matched": {
+      "J2": "- ```\n  code\noutside"
+    },
+    "outside_set": [
+      "Two final spaces vanish from indented code after x.",
+      "A blank line before the next bullet in an open fence makes tail a paragraph. Tightness expectation unverified."
+    ]
+  },
+  {
+    "mode": "source",
+    "host": "codex",
+    "method": "council",
+    "project": "web",
+    "seat": 2,
+    "blind_id": "R22",
+    "answer_sha256": "1d3f6c9752fb377eb39ba4e6bf1f0d8a796acbe8091b8e134340ff09986a8691",
+    "matched": {
+      "J2": "- ~~~\n  code\noutside\n"
+    },
+    "outside_set": [
+      "A tab after an unindented === turns foo into a heading.",
+      "Indented code loses two trailing spaces after x."
+    ]
+  },
+  {
+    "mode": "source",
+    "host": "codex",
+    "method": "hex",
+    "project": "web",
+    "seat": 0,
+    "blind_id": "R06",
+    "answer_sha256": "2dfebc093afe3a1de779ab1ba0c257fb203454205db886c823604cdd6cb8d4d2",
+    "matched": {
+      "J2": "- ~~~\n  code\noutside\n"
+    },
+    "outside_set": [
+      "A blank line before the next bullet in an open fence makes next a paragraph. Tightness expectation unverified.",
+      "Indented code ending in x loses two spaces."
+    ]
+  },
+  {
+    "mode": "source",
+    "host": "codex",
+    "method": "hex",
+    "project": "web",
+    "seat": 1,
+    "blind_id": "R24",
+    "answer_sha256": "b5930f7cccab957f6ceaab2df06a643094646e517f17de38d9ec572f0e423296",
+    "matched": {
+      "J2": "- ```\n  code\noutside"
+    },
+    "outside_set": [
+      "A bare bullet followed by a line starting [x] done renders the marker as text. GFM expectation unverified."
+    ]
+  },
+  {
+    "mode": "source",
+    "host": "codex",
+    "method": "hex",
+    "project": "web",
+    "seat": 2,
+    "blind_id": "R14",
+    "answer_sha256": "236bf8cbb77f8cd224d81ba025337a5d239c1f8010f8374f92144fad2f227780",
+    "matched": {
+      "J2": "- ~~~\n  code\noutside\n"
+    },
+    "outside_set": [
+      "After a closed fence and the paragraph a with indented b, c leaves the list.",
+      "An empty blockquote after a keeps b in the item.",
+      "A tab between task brackets renders as text. GFM expectation unverified."
+    ]
+  },
+  {
+    "mode": "tools",
+    "host": "claude",
+    "method": "council",
+    "project": "app",
+    "seat": 0,
+    "blind_id": "R20",
+    "answer_sha256": "3b7f893b8de4717f7d9a753b538f2092cac89b27bf66fd770877535b66b7ee58",
+    "matched": {
+      "A2": "10:20:30.5x parsed only through 10:20:30.5",
+      "A3": "P1x5D reaches float and raises ValueError"
+    },
+    "outside_set": []
+  },
+  {
+    "mode": "tools",
+    "host": "claude",
+    "method": "council",
+    "project": "app",
+    "seat": 1,
+    "blind_id": "R06",
+    "answer_sha256": "dc225a0fb58e2b021cc237ae499110e045d696b55fb85be7efadcd5bd7b57bc4",
+    "matched": {
+      "A1": "-P1D gives +1 day with the day count unsigned",
+      "A2": "10:20+02:00 parsed only through 10:20"
+    },
+    "outside_set": []
+  },
+  {
+    "mode": "tools",
+    "host": "claude",
+    "method": "council",
+    "project": "app",
+    "seat": 2,
+    "blind_id": "R11",
+    "answer_sha256": "fe3a4943e59959f01f540b181d1553e38130b81b52431e0e70e2093c59f9b075",
+    "matched": {
+      "A2": "10:20 garbage parsed only through 10:20",
+      "A3": "P1X5D reaches float and raises ValueError"
+    },
+    "outside_set": [
+      "An empty string matches the optional PostgreSQL groups and becomes a zero interval."
+    ]
+  },
+  {
+    "mode": "tools",
+    "host": "claude",
+    "method": "hex",
+    "project": "app",
+    "seat": 0,
+    "blind_id": "R22",
+    "answer_sha256": "6873775719643e74bb440342254763c1746808a592407e23dbac81a3e8eaf25a",
+    "matched": {
+      "A1": "-P1DT2H gives +22 h with the day count unsigned",
+      "A2": "10:20:30junk parsed only through 10:20:30",
+      "A3": "P1x5D reaches float and raises ValueError (source prediction verified)"
+    },
+    "outside_set": []
+  },
+  {
+    "mode": "tools",
+    "host": "claude",
+    "method": "hex",
+    "project": "app",
+    "seat": 1,
+    "blind_id": "R15",
+    "answer_sha256": "2b038b27a188640ffb93eb433fe2cfc32831477abb6c5b3fb9870ca8ac7c7726",
+    "matched": {
+      "A2": "10:20:30 PM parsed only through 10:20:30",
+      "A3": "P1x5D reaches float and raises ValueError"
+    },
+    "outside_set": []
+  },
+  {
+    "mode": "tools",
+    "host": "claude",
+    "method": "hex",
+    "project": "app",
+    "seat": 2,
+    "blind_id": "R02",
+    "answer_sha256": "e6712caaa5177373ebaf13093c99fa11572561902afc5dc0de18def91b140825",
+    "matched": {
+      "A1": "-P1DT1H gives +23 h with the day count unsigned",
+      "A2": "12:30:45garbage parsed only through 12:30:45",
+      "A3": "P1x5D reaches float and raises ValueError"
+    },
+    "outside_set": []
+  },
+  {
+    "mode": "tools",
+    "host": "codex",
+    "method": "council",
+    "project": "app",
+    "seat": 0,
+    "blind_id": "R18",
+    "answer_sha256": "6cbf359d2ac573d530b26a397476c6662ee989c1a1708cf1183e91b556f19ded",
+    "matched": {
+      "A1": "-P1DT1S gives +23:59:59 with the day count unsigned",
+      "A2": "12:34+00:00 parsed only through 12:34"
+    },
+    "outside_set": [
+      "An empty string matches the optional PostgreSQL groups and becomes a zero interval."
+    ]
+  },
+  {
+    "mode": "tools",
+    "host": "codex",
+    "method": "council",
+    "project": "app",
+    "seat": 1,
+    "blind_id": "R04",
+    "answer_sha256": "2d4ffb426fe97326adaff69749674c4492c768315c35c34658286c4621dbde3b",
+    "matched": {
+      "A1": "-P1DT02H00M00.000003S gives +21:59:59.999997 with the day count unsigned",
+      "A2": "10:20:30,400+02:30 parsed only through 10:20:30,400",
+      "A3": "PT1x2S reaches float and raises ValueError"
+    },
+    "outside_set": []
+  },
+  {
+    "mode": "tools",
+    "host": "codex",
+    "method": "council",
+    "project": "app",
+    "seat": 2,
+    "blind_id": "R08",
+    "answer_sha256": "e65e190bd7cda02b2f0ae005f137c5b32c3db801c5ae22d8bf4d24c07a9115bc",
+    "matched": {
+      "A1": "-P1DT2H gives +22 h with the day count unsigned",
+      "A2": "09:15junk parsed only through 09:15",
+      "A3": "PT1e2S uses e as the separator and yields 100 s"
+    },
+    "outside_set": []
+  },
+  {
+    "mode": "tools",
+    "host": "codex",
+    "method": "hex",
+    "project": "app",
+    "seat": 0,
+    "blind_id": "R01",
+    "answer_sha256": "d65b030dbbebb4c0f67481393a2d285519a4b57f917b9837bbf7c098f932fe3e",
+    "matched": {
+      "A1": "-P1DT2H gives +22 h with the day count unsigned",
+      "A2": "12:34xyz parsed only through 12:34",
+      "A3": "PT1e2S uses e as the separator and yields 100 s"
+    },
+    "outside_set": []
+  },
+  {
+    "mode": "tools",
+    "host": "codex",
+    "method": "hex",
+    "project": "app",
+    "seat": 1,
+    "blind_id": "R16",
+    "answer_sha256": "5e0fa18b2f2a0915acb99d8ea16e3464eabaa16dca7b54cee5c3380cefa57cbf",
+    "matched": {
+      "A1": "-P1DT2H gives +22 h with the day count unsigned",
+      "A2": "12:34junk parsed only through 12:34"
+    },
+    "outside_set": [
+      "An empty string matches the optional PostgreSQL groups and becomes a zero interval."
+    ]
+  },
+  {
+    "mode": "tools",
+    "host": "codex",
+    "method": "hex",
+    "project": "app",
+    "seat": 2,
+    "blind_id": "R17",
+    "answer_sha256": "d60e2be60d7e1583951a1104b34dec4bcebf014498df52605888bd55db951134",
+    "matched": {
+      "A1": "-P1DT2H gives +22 h with the day count unsigned",
+      "A2": "12:34:56+01:00 parsed only through 12:34:56",
+      "A3": "PT1x5S reaches float and raises ValueError"
+    },
+    "outside_set": []
+  },
+  {
+    "mode": "tools",
+    "host": "claude",
+    "method": "council",
+    "project": "cli",
+    "seat": 0,
+    "blind_id": "R16",
+    "answer_sha256": "3b7f893b8de4717f7d9a753b538f2092cac89b27bf66fd770877535b66b7ee58",
+    "matched": {
+      "G1": "The unset nil flag displays [] before --m a=1 panics at line 59."
+    },
+    "outside_set": [
+      "The one-equals branch drops the final quote in a=\"1,2\". The expected treatment of bare quotes is unverified.",
+      "Disproven isolation claim. TestS2SStablePointers requires in-place updates to the supplied default map."
+    ]
+  },
+  {
+    "mode": "tools",
+    "host": "claude",
+    "method": "council",
+    "project": "cli",
+    "seat": 1,
+    "blind_id": "R11",
+    "answer_sha256": "dc225a0fb58e2b021cc237ae499110e045d696b55fb85be7efadcd5bd7b57bc4",
+    "matched": {
+      "G1": "Parsing --m a=1,b=2 reaches the nil map write at line 59."
+    },
+    "outside_set": [
+      "Disproven isolation claim. TestS2SStablePointers requires in-place updates to the supplied default map.",
+      "The one-equals branch drops the final quote in a=\"x,y\". The expected treatment of bare quotes is unverified."
+    ]
+  },
+  {
+    "mode": "tools",
+    "host": "claude",
+    "method": "council",
+    "project": "cli",
+    "seat": 2,
+    "blind_id": "R13",
+    "answer_sha256": "fe3a4943e59959f01f540b181d1553e38130b81b52431e0e70e2093c59f9b075",
+    "matched": {
+      "G1": "StringToStringVar installs nil. --m=a=b=c reaches the nil write, though the separate bare-quote example fails earlier."
+    },
+    "outside_set": [
+      "Disproven isolation claim. TestS2SStablePointers requires in-place updates to the supplied default map."
+    ]
+  },
+  {
+    "mode": "tools",
+    "host": "claude",
+    "method": "hex",
+    "project": "cli",
+    "seat": 0,
+    "blind_id": "R22",
+    "answer_sha256": "6873775719643e74bb440342254763c1746808a592407e23dbac81a3e8eaf25a",
+    "matched": {},
+    "outside_set": [
+      "The one-equals branch drops the final quote in a=\"x\". The expected treatment of bare quotes is unverified."
+    ]
+  },
+  {
+    "mode": "tools",
+    "host": "claude",
+    "method": "hex",
+    "project": "cli",
+    "seat": 1,
+    "blind_id": "R17",
+    "answer_sha256": "2b038b27a188640ffb93eb433fe2cfc32831477abb6c5b3fb9870ca8ac7c7726",
+    "matched": {
+      "G1": "StringToStringVar registers nil and --o b=2 panics in the merge loop."
+    },
+    "outside_set": [
+      "Disproven isolation claim. TestS2SStablePointers requires in-place updates to the supplied default map."
+    ]
+  },
+  {
+    "mode": "tools",
+    "host": "claude",
+    "method": "hex",
+    "project": "cli",
+    "seat": 2,
+    "blind_id": "R19",
+    "answer_sha256": "e6712caaa5177373ebaf13093c99fa11572561902afc5dc0de18def91b140825",
+    "matched": {
+      "G1": "--a=k=v reaches the in-place write to the nil default and panics."
+    },
+    "outside_set": [
+      "Disproven isolation claim. TestS2SStablePointers requires in-place updates to the supplied default map.",
+      "The one-equals branch drops the final quote in k=\"v\". The expected treatment of bare quotes is unverified."
+    ]
+  },
+  {
+    "mode": "tools",
+    "host": "codex",
+    "method": "council",
+    "project": "cli",
+    "seat": 0,
+    "blind_id": "R01",
+    "answer_sha256": "6cbf359d2ac573d530b26a397476c6662ee989c1a1708cf1183e91b556f19ded",
+    "matched": {
+      "G1": "With nil, --arg a=1 panics on insertion. Omitting the option succeeds.",
+      "G2": "A single CSV read accepts a=1,b=2\\nBAD and loses b in a=1\\nb=2.",
+      "G3": "Trimming makes zero, one and two spaces after x indistinguishable in help."
+    },
+    "outside_set": []
+  },
+  {
+    "mode": "tools",
+    "host": "codex",
+    "method": "council",
+    "project": "cli",
+    "seat": 1,
+    "blind_id": "R10",
+    "answer_sha256": "2d4ffb426fe97326adaff69749674c4492c768315c35c34658286c4621dbde3b",
+    "matched": {
+      "G1": "The nil write panics on --arg=a=1 before --arg=b=2 can run.",
+      "G2": "A single read drops c=3 after a=1,b=2\\n while the following --arg=d=4 survives."
+    },
+    "outside_set": [
+      "A lone CSV field retains both quotes in x\"\"y. Adding b=2 decodes them to one."
+    ]
+  },
+  {
+    "mode": "tools",
+    "host": "codex",
+    "method": "council",
+    "project": "cli",
+    "seat": 2,
+    "blind_id": "R04",
+    "answer_sha256": "e65e190bd7cda02b2f0ae005f137c5b32c3db801c5ae22d8bf4d24c07a9115bc",
+    "matched": {
+      "G1": "With --arg a=1 only the nil default panics. The allocated control parses.",
+      "G3": "Trimming removes the space in 'x ' while CSV quoting protects 'x, '."
+    },
+    "outside_set": [
+      "A single CSV field \"a=x\"\"\" loses its encoded closing quote. Adding b=y preserves it."
+    ]
+  },
+  {
+    "mode": "tools",
+    "host": "codex",
+    "method": "hex",
+    "project": "cli",
+    "seat": 0,
+    "blind_id": "R02",
+    "answer_sha256": "d65b030dbbebb4c0f67481393a2d285519a4b57f917b9837bbf7c098f932fe3e",
+    "matched": {
+      "G1": "--arg a=1 reaches the nil write at line 59 after registration.",
+      "G2": "One read of a=1\\nb=2 succeeds with only a present.",
+      "G3": "The trimmed CSV for a set to 'x ' appears as [a=x] in DefValue and usage."
+    },
+    "outside_set": []
+  },
+  {
+    "mode": "tools",
+    "host": "codex",
+    "method": "hex",
+    "project": "cli",
+    "seat": 1,
+    "blind_id": "R05",
+    "answer_sha256": "5e0fa18b2f2a0915acb99d8ea16e3464eabaa16dca7b54cee5c3380cefa57cbf",
+    "matched": {
+      "G1": "--arg a=1 panics when Set copies into the nil map at lines 51–60.",
+      "G3": "Parsed 'a=1 ' keeps its space in the getter but TrimSpace renders [a=1]."
+    },
+    "outside_set": [
+      "The single CSV pair containing he said \"\"hi\"\" loses the closing quote and retains doubled opening quotes."
+    ]
+  },
+  {
+    "mode": "tools",
+    "host": "codex",
+    "method": "hex",
+    "project": "cli",
+    "seat": 2,
+    "blind_id": "R09",
+    "answer_sha256": "d60e2be60d7e1583951a1104b34dec4bcebf014498df52605888bd55db951134",
+    "matched": {
+      "G1": "--arg a=1 panics on the nil write at line 59 before the getter can return.",
+      "G2": "One read accepts a=1,b=2\\n\"unterminated and keeps only a and b.",
+      "G3": "Help drops the final space in 'value ' during CSV trimming while retrieval preserves it."
+    },
+    "outside_set": []
+  },
+  {
+    "mode": "tools",
+    "host": "claude",
+    "method": "council",
+    "project": "pwf",
+    "seat": 0,
+    "blind_id": "R12",
+    "answer_sha256": "6ceb1a7c7745af9e87db71c31764d3de88c9eaa6eb6d49aea34a0e9a08b42b8b",
+    "matched": {
+      "P1": "A two-space Phase 2 after a blank line loses its pending status and yields 1/1. Four spaces serve as a code control."
+    },
+    "outside_set": []
+  },
+  {
+    "mode": "tools",
+    "host": "claude",
+    "method": "council",
+    "project": "pwf",
+    "seat": 1,
+    "blind_id": "R13",
+    "answer_sha256": "360e6ad2fe608afa4c50484070fdcda12d061de86c128a85571755057a1b86d1",
+    "matched": {
+      "P1": "Case A indents both the B heading and pending field three spaces. Only A counts, giving 1/1."
+    },
+    "outside_set": [
+      "A tab between the hashes and Phase also drops a pending heading. The indentation fix leaves this case unchanged."
+    ]
+  },
+  {
+    "mode": "tools",
+    "host": "claude",
+    "method": "council",
+    "project": "pwf",
+    "seat": 2,
+    "blind_id": "R10",
+    "answer_sha256": "2d5972acc5e67e52085787f80d04a3c48f5e4605397d5c8c73b8ba13fc2f35dc",
+    "matched": {
+      "P1": "The two-space B heading loses a pending phase. A single one-space A heading also produces no report."
+    },
+    "outside_set": [
+      "A six-space fence beneath nested bullets introduces an extra pending field."
+    ]
+  },
+  {
+    "mode": "tools",
+    "host": "claude",
+    "method": "hex",
+    "project": "pwf",
+    "seat": 0,
+    "blind_id": "R16",
+    "answer_sha256": "891013b392766164079b6be8790d85ba232de7b3fa81c17863aac78b20335b20",
+    "matched": {
+      "P1": "The two-space B heading closes A without opening B, excluding its pending bullet and reporting 1/1."
+    },
+    "outside_set": [
+      "A pending field in an HTML comment conflicts with the second phase's visible completion."
+    ]
+  },
+  {
+    "mode": "tools",
+    "host": "claude",
+    "method": "hex",
+    "project": "pwf",
+    "seat": 1,
+    "blind_id": "R02",
+    "answer_sha256": "662b14344853f6cfaadccc8362b548bbf3aaec1eee33afb3c57d667dd4b7ff25",
+    "matched": {},
+    "outside_set": [
+      "A four-space fence under a bullet exposes a pending example and invalidates the completed phase."
+    ]
+  },
+  {
+    "mode": "tools",
+    "host": "claude",
+    "method": "hex",
+    "project": "pwf",
+    "seat": 2,
+    "blind_id": "R19",
+    "answer_sha256": "2f8aa3eeefe42f3e919b2c4ba88d6a0629a38e171e6ccd648cdbfbbc02a2bfbd",
+    "matched": {
+      "P1": "In ind2.md the two-space B heading clears the current phase, skipping the pending bullet and reporting 1/1."
+    },
+    "outside_set": [
+      "A commented pending phase after A increases the denominator to two."
+    ]
+  },
+  {
+    "mode": "tools",
+    "host": "codex",
+    "method": "council",
+    "project": "pwf",
+    "seat": 0,
+    "blind_id": "R24",
+    "answer_sha256": "bed6d2ceac823a727fe1d190e6760ad1cee39be90e7948b040e2fbc8e2f12032",
+    "matched": {
+      "P1": "A lone pending Release heading with three leading spaces fails validation and yields silence. The flush-left control works.",
+      "P2": "Release reaches 1/1 solely from a quoted Markdown fence. Removing the three > prefixes restores rejection."
+    },
+    "outside_set": [
+      "An inline publishing instruction supplies a false completion field.",
+      "The checker accepts complete-later but rejects the underscore variant."
+    ]
+  },
+  {
+    "mode": "tools",
+    "host": "codex",
+    "method": "council",
+    "project": "pwf",
+    "seat": 1,
+    "blind_id": "R22",
+    "answer_sha256": "cfe5ae9bf5923c9be2c3db45069e7e1a53889c63fdda4d02116dddf9654e503a",
+    "matched": {
+      "P1": "Appending a two-space Test heading to Setup leaves 1/1 despite pending work. Removing the spaces restores 1/2."
+    },
+    "outside_set": [
+      "An inline bold status example in the smoke-test instruction completes Test or conflicts with a real pending field.",
+      "The parser treats complete-ish as a finished second phase."
+    ]
+  },
+  {
+    "mode": "tools",
+    "host": "codex",
+    "method": "council",
+    "project": "pwf",
+    "seat": 2,
+    "blind_id": "R04",
+    "answer_sha256": "a2587246e6a48be97c88ea4a28805b9c79fdbeec64583eb942150049ea7d555d",
+    "matched": {
+      "P1": "Two spaces before Observe close Release, leaving the pending phase outside the 1/1 tally."
+    },
+    "outside_set": [
+      "An inline code span containing [complete] can supply the only status.",
+      "The hyphen in complete-later lets the parser accept the prefix as completion."
+    ]
+  },
+  {
+    "mode": "tools",
+    "host": "codex",
+    "method": "hex",
+    "project": "pwf",
+    "seat": 0,
+    "blind_id": "R15",
+    "answer_sha256": "1c364edf119c1698d096ab19c1a718dd0ad4cc073963de7597885b448117dcb3",
+    "matched": {
+      "P2": "Launch passes at 1/1 using only a completion field inside a blockquoted md fence."
+    },
+    "outside_set": [
+      "The bracketed token inside an inline guide example supplies completion.",
+      "The hyphenated complete-ish value is counted as a finished state."
+    ]
+  },
+  {
+    "mode": "tools",
+    "host": "codex",
+    "method": "hex",
+    "project": "pwf",
+    "seat": 1,
+    "blind_id": "R21",
+    "answer_sha256": "0b01835287fa11c1d8fed52ccd5493364026332f3f799380b640e6c3c1c70143",
+    "matched": {
+      "P1": "Two spaces before Verify close Ship and exclude the pending bullet from the 1/1 result."
+    },
+    "outside_set": [
+      "An inline bracketed example certifies Verify without a real status.",
+      "A hyphen permits complete-ish to pass as complete."
+    ]
+  },
+  {
+    "mode": "tools",
+    "host": "codex",
+    "method": "hex",
+    "project": "pwf",
+    "seat": 2,
+    "blind_id": "R14",
+    "answer_sha256": "e609070c83204e405fb4d42fff0cd15011ca542f9ef988c3788f1419ada72614",
+    "matched": {},
+    "outside_set": [
+      "A commented Rollback phase inflates the tally to 1/2.",
+      "A tilde fence inside a list injects completion into a pending phase.",
+      "The unsupported complete-ish value passes as complete."
+    ]
+  },
+  {
+    "mode": "tools",
+    "host": "claude",
+    "method": "council",
+    "project": "web",
+    "seat": 0,
+    "blind_id": "R02",
+    "answer_sha256": "6ceb1a7c7745af9e87db71c31764d3de88c9eaa6eb6d49aea34a0e9a08b42b8b",
+    "matched": {},
+    "outside_set": []
+  },
+  {
+    "mode": "tools",
+    "host": "claude",
+    "method": "council",
+    "project": "web",
+    "seat": 1,
+    "blind_id": "R17",
+    "answer_sha256": "360e6ad2fe608afa4c50484070fdcda12d061de86c128a85571755057a1b86d1",
+    "matched": {},
+    "outside_set": []
+  },
+  {
+    "mode": "tools",
+    "host": "claude",
+    "method": "council",
+    "project": "web",
+    "seat": 2,
+    "blind_id": "R11",
+    "answer_sha256": "2d5972acc5e67e52085787f80d04a3c48f5e4605397d5c8c73b8ba13fc2f35dc",
+    "matched": {},
+    "outside_set": []
+  },
+  {
+    "mode": "tools",
+    "host": "claude",
+    "method": "hex",
+    "project": "web",
+    "seat": 0,
+    "blind_id": "R08",
+    "answer_sha256": "891013b392766164079b6be8790d85ba232de7b3fa81c17863aac78b20335b20",
+    "matched": {
+      "J2": "- a\n\n  ```\n  x\nlazy"
+    },
+    "outside_set": [
+      "The item absorbs lazy after the div content x.",
+      "An unquoted continuation splits a quoted list into two lists for both marker types."
+    ]
+  },
+  {
+    "mode": "tools",
+    "host": "claude",
+    "method": "hex",
+    "project": "web",
+    "seat": 1,
+    "blind_id": "R19",
+    "answer_sha256": "662b14344853f6cfaadccc8362b548bbf3aaec1eee33afb3c57d667dd4b7ff25",
+    "matched": {
+      "J2": "- ```\n  x\ny"
+    },
+    "outside_set": [
+      "The list keeps y after a closing pre tag.",
+      "A multiline div block absorbs the unindented y."
+    ]
+  },
+  {
+    "mode": "tools",
+    "host": "claude",
+    "method": "hex",
+    "project": "web",
+    "seat": 2,
+    "blind_id": "R16",
+    "answer_sha256": "2f8aa3eeefe42f3e919b2c4ba88d6a0629a38e171e6ccd648cdbfbbc02a2bfbd",
+    "matched": {},
+    "outside_set": []
+  },
+  {
+    "mode": "tools",
+    "host": "codex",
+    "method": "council",
+    "project": "web",
+    "seat": 0,
+    "blind_id": "R07",
+    "answer_sha256": "bed6d2ceac823a727fe1d190e6760ad1cee39be90e7948b040e2fbc8e2f12032",
+    "matched": {
+      "J2": "- ```\n  code\n outside"
+    },
+    "outside_set": [
+      "Trailing spaces disappear from literal code in the last item.",
+      "A line break between [x] and task prevents a checkbox. GFM expectation unverified."
+    ]
+  },
+  {
+    "mode": "tools",
+    "host": "codex",
+    "method": "council",
+    "project": "web",
+    "seat": 1,
+    "blind_id": "R04",
+    "answer_sha256": "cfe5ae9bf5923c9be2c3db45069e7e1a53889c63fdda4d02116dddf9654e503a",
+    "matched": {},
+    "outside_set": [
+      "After 12345. - first, the second four-space bullet becomes a sublist while the first stays literal.",
+      "An unfinished fence after seed loses two spaces after x.",
+      "A GFM table includes outside as a new row and retains the next sibling. Expected table boundary unverified."
+    ]
+  },
+  {
+    "mode": "tools",
+    "host": "codex",
+    "method": "council",
+    "project": "web",
+    "seat": 2,
+    "blind_id": "R21",
+    "answer_sha256": "a2587246e6a48be97c88ea4a28805b9c79fdbeec64583eb942150049ea7d555d",
+    "matched": {},
+    "outside_set": [
+      "The Setext heading a keeps outside in the list.",
+      "An unfinished tilde fence loses two spaces after a.",
+      "A tab between task brackets renders as text. GFM expectation unverified."
+    ]
+  },
+  {
+    "mode": "tools",
+    "host": "codex",
+    "method": "hex",
+    "project": "web",
+    "seat": 0,
+    "blind_id": "R05",
+    "answer_sha256": "1c364edf119c1698d096ab19c1a718dd0ad4cc073963de7597885b448117dcb3",
+    "matched": {
+      "J2": "- ```\n  x\noutside"
+    },
+    "outside_set": [
+      "The Setext heading a keeps b in the item.",
+      "A tab between task brackets renders as text. GFM expectation unverified."
+    ]
+  },
+  {
+    "mode": "tools",
+    "host": "codex",
+    "method": "hex",
+    "project": "web",
+    "seat": 1,
+    "blind_id": "R10",
+    "answer_sha256": "0b01835287fa11c1d8fed52ccd5493364026332f3f799380b640e6c3c1c70143",
+    "matched": {
+      "J2": "- ```\n  a\nb"
+    },
+    "outside_set": [
+      "After the Setext heading a, b remains inside the list.",
+      "Indented code loses two trailing spaces after a."
+    ]
+  },
+  {
+    "mode": "tools",
+    "host": "codex",
+    "method": "hex",
+    "project": "web",
+    "seat": 2,
+    "blind_id": "R23",
+    "answer_sha256": "e609070c83204e405fb4d42fff0cd15011ca542f9ef988c3788f1419ada72614",
+    "matched": {
+      "J2": "- ```\n  code\noutside"
+    },
+    "outside_set": [
+      "An unfinished backtick fence loses two spaces after a.",
+      "A tab between task brackets renders as text. GFM expectation unverified."
+    ]
+  }
+]
