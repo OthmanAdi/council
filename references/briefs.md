@@ -77,9 +77,9 @@ Stay in character: a person with taste and habits who likes some things and disl
 1. Gut reaction, three sentences.
 2. Score 1 to 10 on each axis: <axis>, <axis>, <axis>, <behaviour axis>.
    1 to 3 broken or embarrassing, 4 to 6 works but I would complain, 7 to 8 good, 9 to 10 I would show it to someone.
-3. Up to 8 findings, ranked by how much fixing each would raise your scores. Each: ID
-   (<PREFIX>-01), what you saw with its evidence, why it matters to you, the concrete change
-   with values, effort S, M or L.
+3. Rank up to 8 findings by how much fixing each would raise your scores. Start each on a new line
+   with its ID (<PREFIX>-01) and severity (blocker, should-fix or nit). Describe what you saw,
+   your evidence, why it matters, the concrete change with values and the effort (S, M or L).
 4. What is good and must not be lost, three lines at most.
 5. What you could not check, and what a person must still check by hand.
 6. <Optional: one idea nobody asked for.>
@@ -150,12 +150,12 @@ LOOK ESPECIALLY FOR: <the failure classes this seat owns>.
 ALREADY KNOWN, DO NOT REPORT: <list>.
 
 OUTPUT FORMAT
-N. [blocker | should-fix | nit] [CONFIRMED | PLAUSIBLE] path:line, function name
+<PREFIX>-01 [blocker | should-fix | nit] [CONFIRMED | PLAUSIBLE] path:line, function name
    Scenario: state and inputs, then the wrong outcome.
    Evidence: at most 3 lines of code quoted.
    Fix: one or two sentences.
 Checked and fine: at most 6 short lines naming what you traced and found correct.
-End with the council block.
+End with the council block. Include all IDs and severities, or write "findings: none" if clear.
 ```
 
 A finding marked CONFIRMED must quote the line that proves it. If the seat cannot quote it, the finding is PLAUSIBLE.
@@ -201,7 +201,7 @@ No tools beyond reading the brief. No helper agents.
 
 ## The council block
 
-Every report ends with one fenced block. `scripts/tally.py` reads it, so keep the keys as written. Use only the lines the council needs.
+End each report with one fenced block. Keep `seat` and `round` in every block. Scores, positions and counts are optional. A review always needs a `findings` line. A quick decision or draft comparison can use scores and positions alone.
 
 ````markdown
 ```council
@@ -212,13 +212,39 @@ position: B
 confidence: 70
 evidence: B
 counts: blocker=0, should-fix=2, nit=1
+findings: TM-01=should-fix, TM-02=should-fix, TM-03=nit
 ```
 ````
 
 - `scores`: the axes from the brief, same names in both rounds. In a message council the "axes" are the drafts, each out of 10 (`scores: V1=6, V2=3, V3=7`). In a quick council they are the options.
 - `position`, `confidence` (0 to 100), `evidence`: for decisions between options. Evidence grades the support behind the position: A direct data or a reproduction, B solid reasoning or indirect data, C plausible but thin, D assumed.
-- `counts`: for defect hunts.
-- Round 2 adds `findings: TM-01=fixed, TM-02=better, TM-03=unchanged, TM-04=worse` and, if the position changed, `changed_because: <the new argument or fact>`.
+- Give each seat a distinct uppercase prefix. Use the same ID in the text and block, for example `TM-01`. Use a unique ID for every finding across all seats. Start each finding with its ID so the tally can flag omissions. Keep references to issue numbers inside the sentence.
+- In round 1 assign each ID one of `blocker`, `should-fix` or `nit`. Write `findings: none` only after a complete check found nothing. If using `counts`, the severity totals must agree with the IDs. For an unfinished review write `status: partial` and explain what remains.
+- In round 2 omit counts. List every original ID with a status. Include one `proof.<ID>` line for each fix with the new observation and where to check it. If you changed your position, add `changed_because` with the new fact or argument.
+
+````markdown
+```council
+seat: Tomás
+round: 2
+scores: real=6, physical=5, light=6, touch=7, keep_using=6
+findings: TM-01=fixed, TM-02=better, TM-03=unchanged
+proof.TM-01: Pressing Enter now creates one row instead of two. See evidence/round2/keyboard.log line 14.
+```
+````
+
+### Checking the reports
+
+Save UTF-8 reports directly in `round1/` and `round2/`. If those contain no reports, the tally also reads older flat Markdown reports from the council folder. Keep evidence and other files outside the report folders.
+
+```bash
+python scripts/tally.py .council/checkout --expect Tomás --expect Ayo --strict --out .council/checkout/tally.md
+```
+
+Repeat `--expect` for every seat, including any reviewer who never answered. The script can only check names you supply or reports it finds. It treats case variants of names as the same reviewer. A seat with no findings needs no second report.
+
+`--strict` exits 0 when review records are complete, 1 for an open finding, missing report or invalid record, and 2 for invalid usage. Without it, incomplete reviews and score-only councils still print tables and exit 0. Use `--json` for `ready`, `issues` and each seat's `recheck` details. The example above leaves TM-02 and TM-03 open.
+
+Only a matching `fixed` or `refuted` with a proof line can close a finding. Use `refuted` for a demonstrated false alarm. Show what contradicted the original claim on the original artifact. An inconclusive reproduction or an accepted risk stays open. Missing or unknown statuses, partial improvements, duplicate IDs and ambiguous reports need follow-up. For legacy reports, the script recovers IDs from prose where possible. Have the reviewer confirm the full inventory and add its severities before relying on strict mode. The script checks record structure. The lead opens each piece of evidence to verify what it proves.
 
 ## Round 2
 
@@ -234,8 +260,9 @@ these were worked on: <list by finding ID or theme>.
 ## Your answer, short
 1. Two sentences: what changed for you since round 1.
 2. Scores again, with your round 1 score beside each.
-3. For each of your round 1 findings: fixed, better, unchanged or worse, one line each, with the
-   evidence. A fix you cannot see in the new evidence is unchanged.
+3. Keep every original ID. Mark each fixed, better, unchanged, worse or refuted and cite the evidence.
+   A fix you cannot see in the new evidence is unchanged. For each fixed ID include the new
+   observation in the block under proof.<ID>.
 4. At most three things that still stand in the way, ranked, each with the concrete change.
 End with the council block. Same rules as round 1. At most <20> tool calls and <15> minutes.
 ```
