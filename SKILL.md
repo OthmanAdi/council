@@ -5,6 +5,14 @@ description: Convene a council of named, fully characterised reviewer subagents 
 
 # Named council
 
+Start with the artifact or decision the owner already supplied. For a request like "council this pull request before I merge", read the diff and the acceptance criteria. For "is this better than ours?", name the choice the evidence could change and give both candidates the same test. Ask only for a missing fact you cannot get from the work.
+
+Choose a route before sending any material.
+
+- **Hands-on review** is the default. Use the host's own reviewers on the working artifact. For a written engineering contract, [check each requirement](references/engineering.md#checking-a-contract) with a concrete probe. Retain the script and output. The rest of this guide describes the hands-on route.
+- **Evidence-only review** is useful when the owner wants several model providers or a reproducible local run. Read [the runner guide](references/runner.md). Preview the exact prompts first. The runner can only inspect supplied text. Never send private work to a new provider on the strength of a file, an environment variable or an available key. Get specific authorization for any external transfer. A local Ollama model can work offline.
+- **Staged review** can use the [optional Git check](references/review-gate.md). It flags a substantial staged diff and invalidates a previous sign-off when the staged work or reports change. Never install a hook or sign on the owner's behalf by default.
+
 A council is a few subagents, each given a name, a craft, things they love and things they cannot stand, and one job to do on the real artifact. They work blind and in parallel, report against one shared brief, and after the fixes the same characters come back to check their own findings. You are the lead: you cast, brief, verify, decide and report. Seats judge and never fix. "The owner" below is the person you are working for.
 
 Four things make this work. Keep all four when you scale a council down.
@@ -14,7 +22,7 @@ Four things make this work. Keep all four when you scale a council down.
 3. **One seat speaks for the owner's taste in the owner's own words.** It quotes what they actually said and holds the work against it.
 4. **Judge, fix, judge again.** The second round, where each judge re-measures and marks its own findings fixed, better, unchanged or worse, is what shows whether the work improved.
 
-Be plain about what a council is: the seats are the same model family playing roles. Their value comes from different jobs and real evidence. Agreement between two seats that did the same kind of check counts once. Agreement reached from different jobs (a student squinting at a label, an accessibility engineer measuring 1.08:1 contrast) is the strongest signal a council produces.
+Say which models actually answered. Several roles on one model share many assumptions. Different models can still inherit a mistake from the same brief. Agreement between two seats that did the same kind of check counts once. Give the most weight to independent observations from different jobs, such as a student squinting at a label and an accessibility engineer measuring 1.08:1 contrast.
 
 ## 1. Decide whether to convene, and how big
 
@@ -61,7 +69,7 @@ Read `references/seats.md`, then the one domain file that fits: `references/prod
 
 Gather the evidence once, yourself: screenshots, recordings, diffs, the draft, numbers, the files to read first. Seats that each rediscover how to run the app cost several times more (section 8). Then write one brief every seat reads: what the owner asked for in their own words, what the thing is, how to look at it, the hard rules, what counts as a finding, and the answer format with the score axes. Take the axes from the owner's words where you can ("I want it to feel real, physical, light" becomes three axes) and add one behaviour axis such as "would I keep using it". Templates are in `references/briefs.md`.
 
-Save the brief and every prompt exactly as sent, with model and time, in the council folder.
+Separate what you observed from what you are assuming. For each premise that could change the verdict, record where you checked it or how to disprove it. Never give a reviewer the expected answer or a benchmark's hidden tests. Give each reviewer a distinct finding prefix. Save the brief and every prompt exactly as sent, with model and time, in the council folder.
 
 ## 5. Round 1: blind, parallel, capped
 
@@ -81,10 +89,10 @@ Every seat works under these rules. The brief template already holds them, so a 
 
 ## 6. Synthesise: verify first, then decide
 
-1. File each report under `round1/`, then run `python scripts/tally.py <council-folder> --out <council-folder>/tally.md`. Scores, deltas and position counts come from the script, never from your own arithmetic.
+1. File each report in `round1/`. For a review, list every ID with its severity in the council block or write `findings: none` after a complete check. Run `python scripts/tally.py <council-folder> --expect Ayo --expect Lea --out <council-folder>/tally.md`, substituting every assigned name, even for an absent reviewer. A missing reviewer stays missing. Scores, deltas and position counts come from the script.
 2. Verify before you act. Reproduce or open the evidence for every finding that would change the decision or cost real work. What you could not check, you label unverified. A seat's report is a claim.
 3. Sort what remains: found from different jobs by more than one seat; found by one seat with evidence; seats disagree (say what would settle it); taste, which is the owner's call; unverified.
-4. Keep the dissent. Never average a disagreement away or drop a lone finding because it lost the vote. One seat with a reproduced fact outweighs three with impressions.
+4. Keep the dissent. One reproducible failure outweighs three impressions. For a consequential split, give a reviewer the competing claim without its author's name and ask for the smallest example that distinguishes the two. Reproduce it yourself. Keep this challenge separate from the blind reports and the post-fix recheck.
 5. Decide and say why. For decisions, commit to an option and name the assumption that would break it and the cheapest test of it.
 
 Report in this order, in plain words: the short answer; what the seats found from different angles; where they split; what you checked yourself and what you did not; the score table; what happens next. For a message, give the final text and what sending it commits the owner to. Close with one line on seats, models, form and anything reduced. Nothing is sent, published or merged on a council's word alone; outward actions wait for the owner's go.
@@ -93,7 +101,7 @@ Report in this order, in plain words: the short answer; what the seats found fro
 
 Fixes are done by you or by separate fix lanes, never by the judges. Then bring back only the seats whose findings were worked on. Each gets its own round 1 report and the round 2 brief, repeats the same measurements the same way, and answers briefly: what changed, each axis scored again with the old score beside it, each of its findings marked fixed, better, unchanged or worse with evidence, and at most three things still in the way. A fix the seat cannot see in the new evidence is unchanged.
 
-Run the tally again and show the before and after table. Stop after round 2. A third round needs a new reason, such as a scope change the owner asked for.
+Run the tally again with the full roster and `--strict`. Each original ID needs a disposition. A missing ID, a partial improvement, or a fix without its own `proof.<ID>` observation stays open. Use `refuted` only with proof that the original claim was false. Use the [report format](references/briefs.md) and show the before and after table. A passing check establishes that records are complete. Open the cited evidence before concluding that a fix works. Stop after round 2. A third round needs a new reason, such as a scope change the owner asked for.
 
 ## 8. Cost: where it goes and how to cap it
 
@@ -125,4 +133,4 @@ The caps that follow from this:
 - `references/briefs.md`: brief, seat prompt, round 2 and report templates, and the `council` block. Read every time you write prompts.
 - `references/product-design.md`, `references/engineering.md`, `references/business.md`, `references/teaching.md`: seats, hands-on jobs and axes for each field. Read the one that fits.
 - `references/hosts.md`: how to launch, continue and file seats in Claude Code and in Codex, and what to do without subagents.
-- `scripts/preflight.py`, `scripts/tally.py`: run them, no need to read them. Python 3, standard library only.
+- `scripts/preflight.py` and `scripts/tally.py` support host reviews. `scripts/council.py` runs the optional provider panel. `scripts/review_gate.py` checks staged review receipts. Use Python 3.10+ and the standard library.

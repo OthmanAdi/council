@@ -30,6 +30,23 @@ Three seats, each owning one way the change could hurt, using the defect-hunt te
 
 What you prepare: the diffs as files in the council folder, a plain-words list of what the change does, the "already known, do not report" list, and a warning about any uncommitted work by other people in the same tree. "NO FINDINGS" with a "checked and fine" list is a valid answer. Merge only after each confirmed finding is fixed or consciously deferred by the owner.
 
+### Checking a contract
+
+When there are explicit acceptance criteria, freeze them before showing anyone the implementation. Give each rule a short ID. Keep any answer key and test oracle outside the input. If the task permits local testing, have one reviewer vary boundaries, a second exercise state and order across calls, and a third compare a result with an independent computation. Keep each script and its output with the evidence. Run only code you have reviewed and are authorized to execute in a suitable environment.
+
+For each claim, require an input, expected outcome and observation. A restatement of the requirement proves nothing. Mark an untested premise `UNKNOWN`. For shared checks, use one UTF-8 TSV file per reviewer with four tab-separated columns, no header. The scope file has just the first two columns, one row per required check.
+
+```text
+dispatch	R2	FAIL	Offer A, take it and offer A again. Expected A on the next take, got an empty list.
+dispatch	R3	PASS	A van for East skipped an east ticket and took only the East ticket.
+```
+
+```sh
+python scripts/coverage_check.py requirements.tsv --seat Mina=mina.tsv --seat Tao=tao.tsv --seat Rosa=rosa.tsv
+```
+
+A lone failure triggers investigation even if the other seats pass the check. Missing or unknown answers leave a gap. The command returns 1 for any gap, dispute or failure, 2 for invalid data and 0 when all reviewers support every requirement. Use `--json` for all observations. Reproduce the disputed cases yourself, assign confirmed defects IDs in the review reports, and save the TSVs and outputs under `evidence/` before signing. Keep the CSV majority scores used for controlled comparisons separate from the decision to ship.
+
 ## 4. Technology or platform decision
 
 When the owner asks "would X give us a real advantage?". Four seats.
